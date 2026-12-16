@@ -12,7 +12,7 @@ import { Messages } from './components/Messages';
 import { ConfirmDialog } from './modals/ConfirmDialog';
 import { Menu } from './panels/Menu';
 import { Sources } from './panels/Sources';
-import { CHANNEL_PREFIX, useAbly } from './services/ably';
+import { useAbly } from './services/ably';
 import { useChatSessions } from './services/chats';
 import { useChatStore } from './store';
 
@@ -36,7 +36,7 @@ export function AieraChat(): ReactElement {
     const config = useConfig();
 
     // Set up Ably realtime client
-    const { createAblyRealtimeClient, subscribeToChannel, unsubscribeFromChannel } = useAbly();
+    const { createAblyRealtimeClient, getChatChannelName, subscribeToChannel, unsubscribeFromChannel } = useAbly();
     const [clientReady, setClientReady] = useState(false);
     const initializingRef = useRef(false);
     const clientRef = useRef<Ably.Realtime | null>(null);
@@ -169,11 +169,12 @@ export function AieraChat(): ReactElement {
     );
 
     // Subscribe to title updates channel
+    // The channel name needs the user ID from the Ably token, so wait for the client to connect
     useEffect(() => {
         let currentChannel: RealtimeChannel | null;
 
         const handleTitleChannelSwitch = async () => {
-            const titleChannelName = chatId !== 'new' ? `${CHANNEL_PREFIX}:${chatId}:title` : '';
+            const titleChannelName = clientReady && chatId !== 'new' ? getChatChannelName(chatId, 'title') : undefined;
             // If we're switching to a chat with a title channel
             if (
                 titleChannelName &&
@@ -258,7 +259,15 @@ export function AieraChat(): ReactElement {
                 void unsubscribeFromChannel(channelName);
             }
         };
-    }, [chatId, onSetTitle, subscribeToChannel, unsubscribeFromChannel, updateSessionTitleLocally]);
+    }, [
+        chatId,
+        clientReady,
+        getChatChannelName,
+        onSetTitle,
+        subscribeToChannel,
+        unsubscribeFromChannel,
+        updateSessionTitleLocally,
+    ]);
 
     const [animateTranscriptExit, setAnimateTranscriptExit] = useState(false);
 

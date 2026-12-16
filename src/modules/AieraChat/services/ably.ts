@@ -15,7 +15,21 @@ import { Citation } from '@aiera/client-sdk/modules/AieraChat/components/Message
 import { useChatStore } from '@aiera/client-sdk/modules/AieraChat/store';
 import { log } from '@aiera/client-sdk/lib/utils';
 
-export const CHANNEL_PREFIX = 'user-chat';
+/**
+ * Cortex mints every Ably token with the clientId `aiera-ably-client-{uid}`, where uid is the cortex users.id.
+ * Returns undefined for anything that doesn't match that format exactly.
+ */
+export function parseAblyUserId(clientId?: string | null): string | undefined {
+    return /^aiera-ably-client-(\d+)$/.exec(clientId ?? '')?.[1];
+}
+
+/**
+ * Name of a per-user chat channel. Without a suffix, it's the channel for streamed answers.
+ */
+export function buildChatChannelName(userId: string, sessionId: string, suffix?: 'messages' | 'title'): string {
+    const channelName = `user:${userId}:chat:${sessionId}`;
+    return suffix ? `${channelName}:${suffix}` : channelName;
+}
 
 interface PartialChatSource {
     id: string;
@@ -41,6 +55,7 @@ interface UseAblyReturn {
     citations?: Citation[];
     createAblyRealtimeClient: (sessionUserId?: string) => Promise<Realtime | null>;
     error?: string;
+    getChatChannelName: (sessionId: string, suffix?: 'messages' | 'title') => string | undefined;
     partials: AblyMessageData[];
     reset: (options?: { clearCitations?: boolean }) => Promise<void>;
     sources?: ChatSource[];
@@ -206,8 +221,8 @@ export const useAbly = (): UseAblyReturn => {
                         ttl: tokenData.ttl,
                     };
 
-                    // Calculate proper expiration timestamp
-                    const expiresAt = now + Number(tokenData.ttl) * 1000 - 60000; // 1 minute buffer
+                    // Calculate proper expiration timestamp (ttl is in milliseconds)
+                    const expiresAt = now + Number(tokenData.ttl) - 60000; // 1 minute buffer
 
                     // Update global cache (only store clientId and expiration, NOT the token details)
                     globalAblyState.tokenCache = {
@@ -335,6 +350,19 @@ export const useAbly = (): UseAblyReturn => {
         },
         [getAblyToken]
     );
+
+    // Function to get the name of a chat channel owned by the connected user.
+    // Ably sets auth.clientId from the token before the client reports "connected", so call this only after that.
+    const getChatChannelName = useCallback((sessionId: string, suffix?: 'messages' | 'title') => {
+        const userId = parseAblyUserId(globalAblyState.client?.auth.clientId);
+        if (!userId) {
+            const errorMessage = 'Cannot subscribe to chat channels: missing or unexpected Ably clientId';
+            log(errorMessage, 'error');
+            setError(errorMessage);
+            return undefined;
+        }
+        return buildChatChannelName(userId, sessionId, suffix);
+    }, []);
 
     // Function to subscribe to realtime messages for a given Ably channel
     const subscribeToChannel = useCallback((channelName: string) => {
@@ -541,6 +569,7 @@ export const useAbly = (): UseAblyReturn => {
         citations,
         createAblyRealtimeClient,
         error,
+        getChatChannelName,
         partials,
         reset,
         sources,

@@ -1,7 +1,7 @@
 import { LoadingSpinner } from '@aiera/client-sdk/components/LoadingSpinner';
 import { useConfig } from '@aiera/client-sdk/lib/config';
 import { log } from '@aiera/client-sdk/lib/utils';
-import { CHANNEL_PREFIX, useAbly } from '@aiera/client-sdk/modules/AieraChat/services/ably';
+import { useAbly } from '@aiera/client-sdk/modules/AieraChat/services/ably';
 import { ChatSessionWithPromptMessage } from '@aiera/client-sdk/modules/AieraChat/services/types';
 import { ChatSessionStatus } from '@aiera/client-sdk/types';
 import { RealtimeChannel } from 'ably';
@@ -41,6 +41,7 @@ export function Messages({
     });
     const {
         citations,
+        getChatChannelName,
         partials,
         reset,
         sources: ablySources,
@@ -117,12 +118,12 @@ export function Messages({
 
     // Subscribe/unsubscribe to partial messages
     useEffect(() => {
-        const channelName = `${CHANNEL_PREFIX}:${chatId}`;
+        const channelName = chatId !== 'new' ? getChatChannelName(chatId) : undefined;
         let currentChannel: RealtimeChannel | null;
 
         const handleChannelSwitch = async () => {
             // If we're switching to a new chat or don't have a channel yet
-            if (chatId !== 'new' && (!subscribedChannel.current || subscribedChannel.current.name !== channelName)) {
+            if (channelName && (!subscribedChannel.current || subscribedChannel.current.name !== channelName)) {
                 // Store reference to the old channel
                 const oldChannel = subscribedChannel.current;
 
@@ -149,8 +150,8 @@ export function Messages({
                 }
             }
 
-            // If switching to 'new' chat, unsubscribe from any existing channel
-            if (chatId === 'new' && subscribedChannel.current) {
+            // If switching to 'new' chat or no channel name, unsubscribe from any existing channel
+            if (!channelName && subscribedChannel.current) {
                 const channelToUnsubscribe = subscribedChannel.current.name;
                 subscribedChannel.current = null;
                 await unsubscribeFromChannel(channelToUnsubscribe);
@@ -175,7 +176,7 @@ export function Messages({
                 void unsubscribeFromChannel(channelName);
             }
         };
-    }, [chatId, subscribeToChannel, unsubscribeFromChannel]);
+    }, [chatId, getChatChannelName, subscribeToChannel, unsubscribeFromChannel]);
 
     // Show thinking states immediately, even before partials arrive
     useEffect(() => {

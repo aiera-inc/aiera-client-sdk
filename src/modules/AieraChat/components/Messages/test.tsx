@@ -66,6 +66,7 @@ const mockChannel = {
 
 const mockUseAbly = {
     citations: [],
+    getChatChannelName: jest.fn((sessionId: string): string | undefined => `user:42:chat:${sessionId}`),
     partials: [],
     reset: jest.fn().mockResolvedValue(undefined),
     subscribeToChannel: jest.fn((channelName: string) => ({
@@ -171,7 +172,16 @@ describe('Messages', () => {
     test('subscribes to Ably channel on mount', async () => {
         await actAndFlush(() => renderWithProvider(<Messages onOpenSources={jest.fn()} onSubmit={jest.fn()} />));
 
-        expect(mockUseAbly.subscribeToChannel).toHaveBeenCalledWith('user-chat:test-chat-id');
+        expect(mockUseAbly.subscribeToChannel).toHaveBeenCalledWith('user:42:chat:test-chat-id');
+    });
+
+    test('does not subscribe when the channel name is unavailable', async () => {
+        mockUseAbly.getChatChannelName.mockReturnValueOnce(undefined);
+
+        await actAndFlush(() => renderWithProvider(<Messages onOpenSources={jest.fn()} onSubmit={jest.fn()} />));
+
+        expect(mockUseAbly.getChatChannelName).toHaveBeenCalledWith('test-chat-id');
+        expect(mockUseAbly.subscribeToChannel).not.toHaveBeenCalled();
     });
 
     test('unsubscribes from Ably channel when chat changes', async () => {
@@ -184,8 +194,8 @@ describe('Messages', () => {
 
         await actAndFlush(() => rerender(<Messages onOpenSources={jest.fn()} onSubmit={jest.fn()} />));
 
-        expect(mockUseAbly.unsubscribeFromChannel).toHaveBeenCalledWith('user-chat:test-chat-id');
-        expect(mockUseAbly.subscribeToChannel).toHaveBeenCalledWith('user-chat:new-chat-id');
+        expect(mockUseAbly.unsubscribeFromChannel).toHaveBeenCalledWith('user:42:chat:test-chat-id');
+        expect(mockUseAbly.subscribeToChannel).toHaveBeenCalledWith('user:42:chat:new-chat-id');
     });
 
     test('handles new chat creation with prompt', async () => {
