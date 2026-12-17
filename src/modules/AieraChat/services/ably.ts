@@ -13,6 +13,7 @@ import {
 } from '@aiera/client-sdk/types/generated';
 import { Citation } from '@aiera/client-sdk/modules/AieraChat/components/Messages/MessageFactory/Block';
 import { useChatStore } from '@aiera/client-sdk/modules/AieraChat/store';
+import { onAccountChange } from '@aiera/client-sdk/lib/auth';
 import { log } from '@aiera/client-sdk/lib/utils';
 
 /**
@@ -100,6 +101,7 @@ interface AblyTokenCache {
 
 type GlobalAblyState = {
     client?: Realtime;
+    generation: number; // Goes up when the client is closed, so late token responses can be ignored
     userId?: string;
     tokenCache?: AblyTokenCache;
     tokenPromise?: Promise<{ clientId: string; tokenDetails: TokenRequest } | undefined>;
@@ -110,12 +112,30 @@ type GlobalAblyState = {
 // Global state for Ably
 const globalAblyState: GlobalAblyState = {
     client: undefined,
+    generation: 0,
     userId: undefined,
     tokenCache: undefined,
     tokenPromise: undefined,
     hookInstances: 0,
     subscribedChannels: new Set<string>(),
 };
+
+/**
+ * Close the Ably client and forget everything tied to its user, including a token request still in flight
+ */
+function closeAblyClient(): void {
+    const { client } = globalAblyState;
+    globalAblyState.client = undefined;
+    globalAblyState.generation += 1;
+    globalAblyState.userId = undefined;
+    globalAblyState.tokenCache = undefined;
+    globalAblyState.tokenPromise = undefined;
+    globalAblyState.subscribedChannels.clear();
+    client?.close();
+}
+
+// The client outlives the chat component, so it has to be closed here even if no chat is mounted
+onAccountChange(closeAblyClient);
 
 /**
  * Map raw citations coming from Kafka
@@ -193,6 +213,7 @@ export const useAbly = (): UseAblyReturn => {
             // Create a new promise and store it immediately
             const requestId = Date.now();
             log(`Token request ID: ${requestId}`);
+            const { generation } = globalAblyState;
 
             globalAblyState.tokenPromise = (async () => {
                 try {
@@ -225,11 +246,13 @@ export const useAbly = (): UseAblyReturn => {
                     const expiresAt = now + Number(tokenData.ttl) - 60000; // 1 minute buffer
 
                     // Update global cache (only store clientId and expiration, NOT the token details)
-                    globalAblyState.tokenCache = {
-                        clientId: tokenData.clientId,
-                        expiresAt,
-                    };
-                    globalAblyState.userId = currentUserId;
+                    if (globalAblyState.generation === generation) {
+                        globalAblyState.tokenCache = {
+                            clientId: tokenData.clientId,
+                            expiresAt,
+                        };
+                        globalAblyState.userId = currentUserId;
+                    }
 
                     log(
                         `Token request ${requestId} completed - metadata cached, expires in ${Math.floor(
@@ -248,7 +271,9 @@ export const useAbly = (): UseAblyReturn => {
                     throw new Error(errorMessage);
                 } finally {
                     // Clear the promise after completion (success or failure)
-                    globalAblyState.tokenPromise = undefined;
+                    if (globalAblyState.generation === generation) {
+                        globalAblyState.tokenPromise = undefined;
+                    }
                 }
             })();
 
@@ -289,10 +314,7 @@ export const useAbly = (): UseAblyReturn => {
                     const previousUser = globalAblyState.userId || 'anonymous';
                     const newUser = currentUserId || 'anonymous';
                     log(`Closing existing client (switching from ${previousUser} to ${newUser})`);
-                    globalAblyState.client.close();
-                    globalAblyState.client = undefined;
-                    globalAblyState.tokenPromise = undefined; // Clear any pending token promises
-                    globalAblyState.subscribedChannels.clear();
+                    closeAblyClient();
                 }
 
                 log(`Creating new Ably client${currentUserId ? ` for user: ${currentUserId}` : ' without user ID'}`);
