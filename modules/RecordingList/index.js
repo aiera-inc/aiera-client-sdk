@@ -92814,6 +92814,14 @@ var AuthProvider = ({ children, logout }) => {
 var useAuthContext = () => {
   return (0, import_react13.useContext)(Context6);
 };
+var currentAccountId;
+var accountChangeListeners = /* @__PURE__ */ new Set();
+function setCurrentAccount(accountId) {
+  if (accountId && accountId === currentAccountId)
+    return;
+  currentAccountId = accountId;
+  accountChangeListeners.forEach((listener) => listener());
+}
 
 // src/lib/hooks/useChangeHandlers/index.ts
 var import_react14 = __toModule(require_react());
@@ -93948,6 +93956,7 @@ var Auth = ({
   children,
   config = defaultTokenAuthConfig
 }) => {
+  var _a;
   const initialAuthform = { email: "", password: "" };
   const { state, mergeState, handlers } = useChangeHandlers(initialAuthform);
   const [loginState, setLoginState] = (0, import_react15.useState)("none");
@@ -93970,6 +93979,12 @@ var Auth = ({
       bus.emit("authenticated", null, "out");
     }
   }, [userQuery.status]);
+  const accountId = userQuery.status === "success" ? (_a = userQuery.data.currentUser) == null ? void 0 : _a.id : void 0;
+  (0, import_react15.useEffect)(() => {
+    if (accountId) {
+      setCurrentAccount(accountId);
+    }
+  }, [accountId]);
   const [__, loginMutation] = useMutation(lib_default`
         mutation Login($email: String!, $password: String!) {
             login(email: $email, password: $password) {
@@ -93982,8 +93997,8 @@ var Auth = ({
     event.preventDefault();
     setLoginState("loading");
     return loginMutation(state).then((resp) => __async(void 0, null, function* () {
-      var _a;
-      if ((_a = resp.data) == null ? void 0 : _a.login) {
+      var _a2;
+      if ((_a2 = resp.data) == null ? void 0 : _a2.login) {
         yield config.writeAuth(resp.data.login);
         userQuery.refetch({ requestPolicy: "cache-and-network" });
         setLoginState("none");
@@ -93996,6 +94011,7 @@ var Auth = ({
   }), [loginMutation, config, userQuery.refetch, state, setLoginState]);
   const logout = (0, import_react15.useCallback)(() => __async(void 0, null, function* () {
     yield config.clearAuth();
+    setCurrentAccount(void 0);
     mergeState(initialAuthform);
     reset();
   }), [config, mergeState, reset]);
@@ -94025,11 +94041,11 @@ var Auth = ({
     setParentOrigin
   ]);
   const loginWithApiKey = (0, import_react15.useCallback)((apiKey) => __async(void 0, null, function* () {
-    var _a, _b;
+    var _a2, _b;
     yield logout();
     setLoginState("loading");
     const result2 = yield loginWithPublicApiMutation({ apiKey, origin: parentOrigin });
-    if ((_a = result2 == null ? void 0 : result2.data) == null ? void 0 : _a.loginWithPublicApiKey) {
+    if ((_a2 = result2 == null ? void 0 : result2.data) == null ? void 0 : _a2.loginWithPublicApiKey) {
       yield config.writeAuth(result2.data.loginWithPublicApiKey);
       userQuery.refetch({ requestPolicy: "cache-and-network" });
       setLoginState("none");

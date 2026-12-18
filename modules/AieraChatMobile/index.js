@@ -93151,6 +93151,33 @@ function LoadingSpinner({
   }, "Loading..."));
 }
 
+// src/lib/auth/index.tsx
+var import_react10 = __toModule(require_react());
+var Context6 = (0, import_react10.createContext)({});
+var AuthProvider = ({ children, logout }) => {
+  const authContext = (0, import_react10.useMemo)(() => ({ logout }), [logout]);
+  return /* @__PURE__ */ import_react10.default.createElement(Context6.Provider, {
+    value: authContext
+  }, children);
+};
+var useAuthContext = () => {
+  return (0, import_react10.useContext)(Context6);
+};
+var currentAccountId;
+var accountChangeListeners = /* @__PURE__ */ new Set();
+function setCurrentAccount(accountId) {
+  if (accountId && accountId === currentAccountId)
+    return;
+  currentAccountId = accountId;
+  accountChangeListeners.forEach((listener) => listener());
+}
+function onAccountChange(listener) {
+  accountChangeListeners.add(listener);
+  return () => {
+    accountChangeListeners.delete(listener);
+  };
+}
+
 // src/lib/utils/index.ts
 function fallbackCopyToClipboard(text) {
   const textArea = document.createElement("textarea");
@@ -93282,51 +93309,51 @@ function downloadCalendarEvent(options) {
 }
 
 // node_modules/ably/react/mjs/hooks/useChannel.js
-var import_react16 = __toModule(require_react());
+var import_react17 = __toModule(require_react());
 
 // node_modules/ably/react/mjs/hooks/useAbly.js
-var import_react11 = __toModule(require_react());
+var import_react12 = __toModule(require_react());
 
 // node_modules/ably/react/mjs/AblyContext.js
-var import_react10 = __toModule(require_react());
+var import_react11 = __toModule(require_react());
 var contextKey = Symbol.for("__ABLY_CONTEXT__");
 var globalObjectForContext = typeof globalThis !== "undefined" ? globalThis : {};
 function getContext() {
   let context = globalObjectForContext[contextKey];
   if (!context) {
-    context = globalObjectForContext[contextKey] = import_react10.default.createContext({});
+    context = globalObjectForContext[contextKey] = import_react11.default.createContext({});
   }
   return context;
 }
 var AblyContext = getContext();
 
 // node_modules/ably/react/mjs/hooks/useStateErrors.js
-var import_react14 = __toModule(require_react());
-
-// node_modules/ably/react/mjs/hooks/useEventListener.js
-var import_react12 = __toModule(require_react());
-
-// node_modules/ably/react/mjs/hooks/useChannelInstance.js
-var import_react13 = __toModule(require_react());
-
-// node_modules/ably/react/mjs/hooks/useChannelAttach.js
 var import_react15 = __toModule(require_react());
 
+// node_modules/ably/react/mjs/hooks/useEventListener.js
+var import_react13 = __toModule(require_react());
+
+// node_modules/ably/react/mjs/hooks/useChannelInstance.js
+var import_react14 = __toModule(require_react());
+
+// node_modules/ably/react/mjs/hooks/useChannelAttach.js
+var import_react16 = __toModule(require_react());
+
 // node_modules/ably/react/mjs/hooks/usePresence.js
-var import_react17 = __toModule(require_react());
+var import_react18 = __toModule(require_react());
 
 // node_modules/ably/react/mjs/hooks/usePresenceListener.js
-var import_react18 = __toModule(require_react());
+var import_react19 = __toModule(require_react());
 
 // node_modules/ably/react/mjs/AblyProvider.js
 var import_jsx_runtime = __toModule(require_jsx_runtime());
-var import_react19 = __toModule(require_react());
+var import_react20 = __toModule(require_react());
 var AblyProvider = ({ client, children, ablyId = "default" }) => {
   if (!client) {
     throw new Error("AblyProvider: the `client` prop is required");
   }
-  const context = import_react19.default.useContext(AblyContext);
-  const value = (0, import_react19.useMemo)(() => {
+  const context = import_react20.default.useContext(AblyContext);
+  const value = (0, import_react20.useMemo)(() => {
     return Object.assign(Object.assign({}, context), { [ablyId]: { client, _channelNameToChannelContext: {} } });
   }, [context, client, ablyId]);
   return (0, import_jsx_runtime.jsx)(AblyContext.Provider, Object.assign({ value }, { children }));
@@ -93334,7 +93361,7 @@ var AblyProvider = ({ client, children, ablyId = "default" }) => {
 
 // node_modules/ably/react/mjs/ChannelProvider.js
 var import_jsx_runtime2 = __toModule(require_jsx_runtime());
-var import_react20 = __toModule(require_react());
+var import_react21 = __toModule(require_react());
 
 // src/modules/AieraChat/index.tsx
 var import_classnames77 = __toModule(require_classnames());
@@ -93349,10 +93376,10 @@ var import_ts_pattern5 = __toModule(require_lib());
 
 // src/components/Playbar/index.tsx
 var import_classnames13 = __toModule(require_classnames());
-var import_react39 = __toModule(require_react());
+var import_react40 = __toModule(require_react());
 
 // src/components/Button/index.tsx
-var import_react21 = __toModule(require_react());
+var import_react22 = __toModule(require_react());
 var import_classnames2 = __toModule(require_classnames());
 var import_ts_pattern = __toModule(require_lib());
 function ButtonUI(props) {
@@ -93367,7 +93394,7 @@ function ButtonUI(props) {
     testId
   } = props;
   const buttonStyle = (0, import_ts_pattern.match)(kind).with("primary", () => "bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-white disabled:bg-blue-600 dark:text-white dark:active:bg-bluegray-7 dark:active:border-bluegray-4 dark:active:border-[1px] dark:hover:border-bluegray-4 dark:hover:border-opacity-20 dark:active:border-opacity-20 disabled:dark:border-bluegray-5 disabled:dark:border-opacity-100").with("secondary", () => "border-[1px] border-gray-300 dark:border-bluegray-5 dark:text-white hover:border-gray-400 dark:hover:border-bluegray-4 dark:hover:border-opacity-20 disabled:border-gray-300 disabled:dark:border-bluegray-5 disabled:dark:border-opacity-100active:bg-gray-400 dark:active:bg-bluegray-7 active:text-white").with("default", () => "bg-gray-200 dark:bg-bluegray-5 dark:hover:bg-bluegray-7 dark:active:bg-bluegray-7 dark:text-white hover:bg-gray-300 active:bg-gray-400 active:text-white disabled:bg-gray-200").exhaustive();
-  return /* @__PURE__ */ import_react21.default.createElement("button", {
+  return /* @__PURE__ */ import_react22.default.createElement("button", {
     "data-testid": testId,
     disabled,
     tabIndex: 0,
@@ -93378,7 +93405,7 @@ function ButtonUI(props) {
 }
 function Button(props) {
   const { children, disabled, onClick, className, iconButton, kind, type, testId } = props;
-  return /* @__PURE__ */ import_react21.default.createElement(ButtonUI, {
+  return /* @__PURE__ */ import_react22.default.createElement(ButtonUI, {
     onClick,
     disabled,
     kind,
@@ -93390,15 +93417,15 @@ function Button(props) {
 }
 
 // src/components/Svg/Back15.tsx
-var import_react22 = __toModule(require_react());
+var import_react23 = __toModule(require_react());
 var import_classnames3 = __toModule(require_classnames());
 function Back15({ className, alt = "Back15" }) {
-  return /* @__PURE__ */ import_react22.default.createElement("svg", {
+  return /* @__PURE__ */ import_react23.default.createElement("svg", {
     className: (0, import_classnames3.default)(className, "fill-current", "Svg", "Svg__back15"),
     width: "100%",
     viewBox: "0 0 16 16",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react22.default.createElement("title", null, alt), /* @__PURE__ */ import_react22.default.createElement("path", {
+  }, /* @__PURE__ */ import_react23.default.createElement("title", null, alt), /* @__PURE__ */ import_react23.default.createElement("path", {
     fillRule: "evenodd",
     clipRule: "evenodd",
     d: "M0 1.2C0 1.0976 0.0395875 0.995588 0.117188 0.917188C0.273187 0.761187 0.526812 0.761187 0.682813 0.917188L2.24063 2.475C3.69594 0.956018 5.73481 0 8 0C12.4091 0 16 3.59093 16 8C16 12.4091 12.4091 16 8 16C3.89129 16 0.494072 12.8852 0.0515625 8.8875C0.0486751 8.86103 0.0471106 8.83444 0.046875 8.80781C0.0448969 8.60256 0.121884 8.40439 0.261913 8.2543C0.401942 8.10422 0.594301 8.01369 0.799202 8.00145C1.0041 7.9892 1.20587 8.05618 1.36277 8.18853C1.51968 8.32088 1.61971 8.50847 1.64219 8.7125C1.99648 11.9132 4.69751 14.4 8 14.4C11.5445 14.4 14.4 11.5445 14.4 8C14.4 4.45547 11.5445 1.6 8 1.6C6.16843 1.6 4.53152 2.37401 3.36875 3.60313L4.68281 4.91719C4.83881 5.07319 4.83881 5.32681 4.68281 5.48281C4.60521 5.56121 4.5024 5.6 4.4 5.6H0.8C0.587827 5.6 0.384344 5.51571 0.234315 5.36569C0.0842854 5.21566 0 5.01217 0 4.8V1.2ZM9.80381 10.8C11.1978 10.8 12.1086 9.95347 12.1058 8.75491C12.1086 7.66811 11.3487 6.89981 10.329 6.89981C9.74794 6.89981 9.27861 7.15684 9.09982 7.50328H9.0663L9.17804 6.24046H11.7482V5H7.90415L7.68066 8.15145L9.04395 8.41965C9.17525 8.14027 9.47416 7.97264 9.80381 7.97264C10.2787 7.97264 10.6112 8.29952 10.6084 8.79961C10.6112 9.29971 10.2787 9.62659 9.80381 9.62659C9.39315 9.62659 9.05512 9.37514 9.04395 8.97842H7.53539C7.54377 10.0457 8.48522 10.8 9.80381 10.8ZM6.60001 5H5.20001V10.6H6.60001V5Z"
@@ -93406,29 +93433,29 @@ function Back15({ className, alt = "Back15" }) {
 }
 
 // src/components/Svg/End.tsx
-var import_react23 = __toModule(require_react());
+var import_react24 = __toModule(require_react());
 var import_classnames4 = __toModule(require_classnames());
 function End({ className, alt = "End" }) {
-  return /* @__PURE__ */ import_react23.default.createElement("svg", {
+  return /* @__PURE__ */ import_react24.default.createElement("svg", {
     className: (0, import_classnames4.default)(className, "fill-current", "Svg", "Svg__end"),
     width: "100%",
     viewBox: "0 0 12 12",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react23.default.createElement("title", null, alt), /* @__PURE__ */ import_react23.default.createElement("path", {
+  }, /* @__PURE__ */ import_react24.default.createElement("title", null, alt), /* @__PURE__ */ import_react24.default.createElement("path", {
     d: "M0.666668 12C0.489857 12 0.320288 11.9298 0.195264 11.8047C0.0702393 11.6797 1.27153e-06 11.5101 1.27153e-06 11.3333C-4.23845e-07 11.3325 -4.23845e-07 11.3316 1.27153e-06 11.3307L1.27153e-06 6L1.27153e-06 0.66927C-4.23671e-07 0.668402 -4.23671e-07 0.667534 1.27153e-06 0.666666C1.27153e-06 0.489855 0.0702393 0.320286 0.195264 0.195261C0.320288 0.070237 0.489857 -3.57628e-07 0.666668 -3.57628e-07C0.808691 0.00026998 0.946915 0.045889 1.0612 0.130208H1.0625C1.06866 0.134876 1.07474 0.139651 1.08073 0.144531L8.36068 5.4388C8.45461 5.49923 8.53185 5.58228 8.58532 5.68034C8.63878 5.7784 8.66676 5.88831 8.66667 6C8.66659 6.10941 8.63959 6.21713 8.58805 6.31363C8.5365 6.41014 8.46199 6.49248 8.3711 6.55339L1.0625 11.8698C0.947859 11.9544 0.809136 12 0.666668 12ZM11 12C10.448 12 10 11.552 10 11L10 1C10 0.448 10.448 -3.57628e-07 11 -3.57628e-07C11.552 -3.57628e-07 12 0.448 12 1L12 11C12 11.552 11.552 12 11 12Z"
   }));
 }
 
 // src/components/Svg/Forward15.tsx
-var import_react24 = __toModule(require_react());
+var import_react25 = __toModule(require_react());
 var import_classnames5 = __toModule(require_classnames());
 function Forward15({ className, alt = "Forward15" }) {
-  return /* @__PURE__ */ import_react24.default.createElement("svg", {
+  return /* @__PURE__ */ import_react25.default.createElement("svg", {
     className: (0, import_classnames5.default)(className, "fill-current", "Svg", "Svg__forward15"),
     width: "100%",
     viewBox: "0 0 16 16",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react24.default.createElement("title", null, alt), /* @__PURE__ */ import_react24.default.createElement("path", {
+  }, /* @__PURE__ */ import_react25.default.createElement("title", null, alt), /* @__PURE__ */ import_react25.default.createElement("path", {
     fillRule: "evenodd",
     clipRule: "evenodd",
     d: "M15.8828 0.917188C15.9604 0.995588 16 1.0976 16 1.2V4.8C16 5.01217 15.9157 5.21566 15.7657 5.36569C15.6157 5.51571 15.4122 5.6 15.2 5.6H11.6C11.4976 5.6 11.3948 5.56121 11.3172 5.48281C11.1612 5.32681 11.1612 5.07319 11.3172 4.91719L12.6313 3.60313C11.4685 2.37401 9.83157 1.6 8 1.6C4.45547 1.6 1.6 4.45547 1.6 8C1.6 11.5445 4.45547 14.4 8 14.4C11.3025 14.4 14.0035 11.9132 14.3578 8.7125C14.3803 8.50847 14.4803 8.32088 14.6372 8.18853C14.7941 8.05618 14.9959 7.9892 15.2008 8.00145C15.4057 8.01369 15.5981 8.10422 15.7381 8.2543C15.8781 8.40439 15.9551 8.60256 15.9531 8.80781C15.9529 8.83444 15.9513 8.86103 15.9484 8.8875C15.5059 12.8852 12.1087 16 8 16C3.59093 16 0 12.4091 0 8C0 3.59093 3.59093 0 8 0C10.2652 0 12.3041 0.956018 13.7594 2.475L15.3172 0.917188C15.4732 0.761187 15.7268 0.761187 15.8828 0.917188ZM4.6 5H6V10.6H4.6V5ZM9.20387 10.8C10.5979 10.8 11.5086 9.95347 11.5058 8.75491C11.5086 7.66811 10.7487 6.89981 9.72907 6.89981C9.148 6.89981 8.67867 7.15684 8.49988 7.50328H8.46635L8.5781 6.24046H11.1482V5H7.30421L7.08072 8.15145L8.44401 8.41965C8.57531 8.14027 8.87422 7.97264 9.20387 7.97264C9.67879 7.97264 10.0112 8.29952 10.0084 8.79961C10.0112 9.29971 9.67879 9.62659 9.20387 9.62659C8.79321 9.62659 8.45518 9.37514 8.44401 8.97842H6.93545C6.94383 10.0457 7.88528 10.8 9.20387 10.8Z"
@@ -93436,20 +93463,20 @@ function Forward15({ className, alt = "Forward15" }) {
 }
 
 // src/components/Svg/Pause.tsx
-var import_react25 = __toModule(require_react());
+var import_react26 = __toModule(require_react());
 var import_classnames6 = __toModule(require_classnames());
 function Pause({ className, alt = "Pause" }) {
-  return /* @__PURE__ */ import_react25.default.createElement("svg", {
+  return /* @__PURE__ */ import_react26.default.createElement("svg", {
     className: (0, import_classnames6.default)(className, "fill-current", "Svg", "Svg__pause"),
     width: "100%",
     fill: "white",
     viewBox: "0 0 12 16",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react25.default.createElement("title", null, alt), /* @__PURE__ */ import_react25.default.createElement("rect", {
+  }, /* @__PURE__ */ import_react26.default.createElement("title", null, alt), /* @__PURE__ */ import_react26.default.createElement("rect", {
     width: "4",
     height: "16",
     rx: "2"
-  }), /* @__PURE__ */ import_react25.default.createElement("rect", {
+  }), /* @__PURE__ */ import_react26.default.createElement("rect", {
     x: "8",
     width: "4",
     height: "16",
@@ -93458,59 +93485,59 @@ function Pause({ className, alt = "Pause" }) {
 }
 
 // src/components/Svg/Play.tsx
-var import_react26 = __toModule(require_react());
+var import_react27 = __toModule(require_react());
 var import_classnames7 = __toModule(require_classnames());
 function Play({ className, alt = "Play" }) {
-  return /* @__PURE__ */ import_react26.default.createElement("svg", {
+  return /* @__PURE__ */ import_react27.default.createElement("svg", {
     className: (0, import_classnames7.default)(className, "fill-current", "Svg", "Svg__play"),
     width: "100%",
     viewBox: "0 0 13 16",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react26.default.createElement("title", null, alt), /* @__PURE__ */ import_react26.default.createElement("path", {
+  }, /* @__PURE__ */ import_react27.default.createElement("title", null, alt), /* @__PURE__ */ import_react27.default.createElement("path", {
     d: "M11.383 6.31764C12.6076 7.10491 12.6076 8.89508 11.383 9.68236L3.08152 15.019C1.75049 15.8747 0 14.919 0 13.3367V2.66333C0 1.081 1.75049 0.125316 3.08151 0.980974L11.383 6.31764Z"
   }));
 }
 
 // src/components/Svg/Speaker.tsx
-var import_react27 = __toModule(require_react());
+var import_react28 = __toModule(require_react());
 var import_classnames8 = __toModule(require_classnames());
 function Speaker({ className, alt = "Speaker" }) {
-  return /* @__PURE__ */ import_react27.default.createElement("svg", {
+  return /* @__PURE__ */ import_react28.default.createElement("svg", {
     className: (0, import_classnames8.default)(className, "fill-current", "Svg", "Svg__speaker"),
     width: "100%",
     viewBox: "0 0 14 14",
     fill: "none",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react27.default.createElement("title", null, alt), /* @__PURE__ */ import_react27.default.createElement("path", {
+  }, /* @__PURE__ */ import_react28.default.createElement("title", null, alt), /* @__PURE__ */ import_react28.default.createElement("path", {
     d: "M9.29833 0C9.12627 0 8.95097 0.0568191 8.80792 0.180887L4.00147 4.37884H2.00073C0.895329 4.37884 0 5.16082 0 6.12628V7.87372C0 8.83918 0.895329 9.62116 2.00073 9.62116H4.00147L8.80792 13.8191C8.95097 13.9441 9.12627 14 9.29833 14C9.65847 14 10.0037 13.7561 10.0037 13.3874V0.612628C10.0037 0.243918 9.65847 0 9.29833 0ZM12.1158 4.2645C11.9168 4.26455 11.7223 4.31643 11.5572 4.41351C11.3922 4.5106 11.264 4.64847 11.1891 4.8095C11.1142 4.97054 11.096 5.14743 11.1368 5.31754C11.1777 5.48766 11.2756 5.64328 11.4183 5.76451C12.2086 6.45482 12.2086 7.54518 11.4183 8.23549C11.3252 8.31661 11.2514 8.41294 11.2009 8.51899C11.1505 8.62503 11.1245 8.73872 11.1244 8.85354C11.1243 8.96837 11.1501 9.08208 11.2003 9.1882C11.2505 9.29432 11.3242 9.39076 11.4171 9.47201C11.51 9.55326 11.6203 9.61773 11.7417 9.66173C11.8632 9.70574 11.9933 9.72843 12.1248 9.72849C12.2563 9.72855 12.3865 9.706 12.5079 9.66211C12.6294 9.61822 12.7398 9.55386 12.8328 9.4727C14.3873 8.11501 14.3873 5.88669 12.8328 4.52901C12.7396 4.44531 12.6281 4.37878 12.505 4.33335C12.3818 4.28792 12.2495 4.26451 12.1158 4.2645Z"
   }));
 }
 
 // src/components/Svg/SpeakerLoud.tsx
-var import_react28 = __toModule(require_react());
+var import_react29 = __toModule(require_react());
 var import_classnames9 = __toModule(require_classnames());
 function SpeakerLoud({ className, alt = "SpeakerLoud" }) {
-  return /* @__PURE__ */ import_react28.default.createElement("svg", {
+  return /* @__PURE__ */ import_react29.default.createElement("svg", {
     className: (0, import_classnames9.default)(className, "fill-current", "Svg", "Svg__speakerLoud"),
     width: "100%",
     viewBox: "0 0 18 14",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react28.default.createElement("title", null, alt), /* @__PURE__ */ import_react28.default.createElement("path", {
+  }, /* @__PURE__ */ import_react29.default.createElement("title", null, alt), /* @__PURE__ */ import_react29.default.createElement("path", {
     d: "M9.29833 0C9.12627 0 8.95097 0.0568191 8.80792 0.180887L4.00147 4.37884H2.00073C0.895329 4.37884 0 5.16082 0 6.12628V7.87372C0 8.83918 0.895329 9.62116 2.00073 9.62116H4.00147L8.80792 13.8191C8.95097 13.9441 9.12627 14 9.29833 14C9.65847 14 10.0037 13.7561 10.0037 13.3874V0.612628C10.0037 0.243918 9.65847 0 9.29833 0ZM14.9449 1.79181C14.7455 1.7915 14.5505 1.84326 14.385 1.94042C14.2195 2.03759 14.0911 2.17573 14.0161 2.33713C13.9411 2.49852 13.9231 2.6758 13.9643 2.84621C14.0055 3.01662 14.1041 3.17239 14.2474 3.29352C16.6002 5.34843 16.6 8.65251 14.2474 10.7065C14.1514 10.787 14.0748 10.8834 14.0219 10.9901C13.9691 11.0968 13.9412 11.2117 13.9399 11.3279C13.9385 11.4442 13.9638 11.5595 14.0141 11.6671C14.0644 11.7747 14.1388 11.8725 14.2329 11.9547C14.327 12.0369 14.4389 12.1019 14.5622 12.1458C14.6854 12.1897 14.8174 12.2118 14.9505 12.2106C15.0836 12.2094 15.2151 12.185 15.3372 12.1389C15.4594 12.0928 15.5698 12.0258 15.662 11.942C18.7794 9.2202 18.7792 4.78061 15.662 2.05802C15.5689 1.97401 15.4575 1.90717 15.3344 1.86144C15.2112 1.81572 15.0788 1.79204 14.9449 1.79181ZM12.1158 4.2645C11.9168 4.26455 11.7223 4.31643 11.5572 4.41351C11.3922 4.5106 11.264 4.64847 11.1891 4.8095C11.1142 4.97054 11.096 5.14743 11.1368 5.31754C11.1777 5.48766 11.2756 5.64328 11.4183 5.76451C12.2086 6.45482 12.2086 7.54518 11.4183 8.23549C11.3252 8.31661 11.2514 8.41294 11.2009 8.51899C11.1505 8.62503 11.1245 8.73872 11.1244 8.85354C11.1243 8.96837 11.1501 9.08208 11.2003 9.1882C11.2505 9.29432 11.3242 9.39076 11.4171 9.47201C11.51 9.55326 11.6203 9.61773 11.7417 9.66173C11.8632 9.70574 11.9933 9.72843 12.1248 9.72849C12.2563 9.72855 12.3865 9.706 12.5079 9.66211C12.6294 9.61822 12.7398 9.55386 12.8328 9.4727C14.3873 8.11501 14.3873 5.88669 12.8328 4.52901C12.7396 4.44531 12.6281 4.37878 12.505 4.33335C12.3818 4.28792 12.2495 4.26451 12.1158 4.2645Z"
   }));
 }
 
 // src/components/Svg/SpeakerMute.tsx
-var import_react29 = __toModule(require_react());
+var import_react30 = __toModule(require_react());
 var import_classnames10 = __toModule(require_classnames());
 function SpeakerMute({ className, alt = "SpeakerMute" }) {
-  return /* @__PURE__ */ import_react29.default.createElement("svg", {
+  return /* @__PURE__ */ import_react30.default.createElement("svg", {
     className: (0, import_classnames10.default)(className, "fill-current", "Svg", "Svg__speakerMute"),
     width: "100%",
     viewBox: "0 0 18 14",
     fill: "none",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react29.default.createElement("title", null, alt), /* @__PURE__ */ import_react29.default.createElement("path", {
+  }, /* @__PURE__ */ import_react30.default.createElement("title", null, alt), /* @__PURE__ */ import_react30.default.createElement("path", {
     fillRule: "evenodd",
     clipRule: "evenodd",
     d: "M8.80792 0.180887C8.95097 0.0568191 9.12627 0 9.29833 0C9.65847 0 10.0037 0.243918 10.0037 0.612628V13.3874C10.0037 13.7561 9.65847 14 9.29833 14C9.12627 14 8.95097 13.9441 8.80792 13.8191L4.00147 9.62116H2.00073C0.895329 9.62116 0 8.83918 0 7.87372V6.12628C0 5.16082 0.895329 4.37884 2.00073 4.37884H4.00147L8.80792 0.180887ZM12.5226 4.22368C12.6418 4.14337 12.7824 4.10045 12.9261 4.10041C13.0227 4.10042 13.1183 4.11978 13.2073 4.15736C13.2963 4.19495 13.3769 4.24998 13.4442 4.31922L15.1015 5.97651L16.7588 4.31922C16.8897 4.18448 17.0679 4.10601 17.2557 4.10041C17.4013 4.09612 17.5448 4.13591 17.6674 4.21457C17.7899 4.29322 17.8859 4.40708 17.9427 4.54122C17.9994 4.67535 18.0144 4.82351 17.9855 4.96627C17.9566 5.10903 17.8853 5.23974 17.7808 5.34126L16.1235 6.99855L17.7808 8.65583C17.8502 8.72243 17.9056 8.8022 17.9437 8.89047C17.9819 8.97875 18.002 9.07374 18.003 9.1699C18.004 9.26606 17.9858 9.36144 17.9494 9.45047C17.9131 9.5395 17.8593 9.62038 17.7913 9.68838C17.7233 9.75638 17.6425 9.81013 17.5534 9.84647C17.4644 9.88282 17.369 9.90104 17.2729 9.90006C17.1767 9.89908 17.0817 9.87893 16.9934 9.84077C16.9052 9.80262 16.8254 9.74724 16.7588 9.67787L15.1015 8.02059L13.4442 9.67787C13.3776 9.74724 13.2978 9.80262 13.2096 9.84077C13.1213 9.87893 13.0263 9.89908 12.9301 9.90006C12.834 9.90104 12.7386 9.88282 12.6496 9.84647C12.5605 9.81013 12.4797 9.75638 12.4117 9.68838C12.3437 9.62038 12.2899 9.5395 12.2536 9.45047C12.2172 9.36144 12.199 9.26606 12.2 9.1699C12.201 9.07374 12.2211 8.97875 12.2593 8.89047C12.2974 8.8022 12.3528 8.72243 12.4222 8.65583L14.0795 6.99855L12.4222 5.34126C12.3191 5.24098 12.2483 5.11224 12.2189 4.97152C12.1894 4.83079 12.2025 4.68447 12.2566 4.55125C12.3107 4.41804 12.4033 4.30399 12.5226 4.22368Z"
@@ -93518,42 +93545,42 @@ function SpeakerMute({ className, alt = "SpeakerMute" }) {
 }
 
 // src/components/Svg/Swap.tsx
-var import_react30 = __toModule(require_react());
+var import_react31 = __toModule(require_react());
 var import_classnames11 = __toModule(require_classnames());
 function Swap({ className, alt = "Swap" }) {
-  return /* @__PURE__ */ import_react30.default.createElement("svg", {
+  return /* @__PURE__ */ import_react31.default.createElement("svg", {
     className: (0, import_classnames11.default)(className, "fill-current", "Svg", "Svg__swap"),
     width: "100%",
     viewBox: "0 0 14 14",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react30.default.createElement("title", null, alt), /* @__PURE__ */ import_react30.default.createElement("path", {
+  }, /* @__PURE__ */ import_react31.default.createElement("title", null, alt), /* @__PURE__ */ import_react31.default.createElement("path", {
     d: "M2.34306 0C2.1664 0 1.98972 0.0765511 1.86813 0.229386L0.0879082 2.46552C-0.119633 2.72608 0.0635023 3.11114 0.394948 3.11114H1.56866V10.1112C1.56866 11.8203 2.96465 13.2223 4.66628 13.2223C6.36791 13.2223 7.7639 11.8203 7.7639 10.1112V3.88893C7.7639 3.0204 8.44796 2.33336 9.31272 2.33336C10.1775 2.33336 10.8615 3.0204 10.8615 3.88893V10.889H9.70899C9.37755 10.889 9.1929 11.2741 9.40044 11.5346L11.1807 13.7707C11.4246 14.0764 11.8889 14.0764 12.132 13.7707L13.9123 11.5346C14.1198 11.2741 13.9359 10.889 13.6037 10.889H12.4103V3.88893C12.4103 2.17987 11.0143 0.777785 9.31272 0.777785C7.61109 0.777785 6.21509 2.17987 6.21509 3.88893V10.1112C6.21509 10.9797 5.53103 11.6668 4.66628 11.6668C3.80153 11.6668 3.11747 10.9797 3.11747 10.1112V3.11114H4.29118C4.62262 3.11114 4.8065 2.72608 4.59973 2.46552L2.81799 0.229386C2.69602 0.0765511 2.51972 0 2.34306 0Z"
   }));
 }
 
 // src/components/Svg/XMark.tsx
-var import_react31 = __toModule(require_react());
+var import_react32 = __toModule(require_react());
 var import_classnames12 = __toModule(require_classnames());
 function XMark({ className, alt = "XMark" }) {
-  return /* @__PURE__ */ import_react31.default.createElement("svg", {
+  return /* @__PURE__ */ import_react32.default.createElement("svg", {
     className: (0, import_classnames12.default)(className, "fill-current", "Svg", "Svg__xMark"),
     width: "100%",
     viewBox: "0 0 10 10",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react31.default.createElement("title", null, alt), /* @__PURE__ */ import_react31.default.createElement("path", {
+  }, /* @__PURE__ */ import_react32.default.createElement("title", null, alt), /* @__PURE__ */ import_react32.default.createElement("path", {
     d: "M6.41425 5.00025C6.41425 5.00025 9.55325 8.13925 9.70725 8.29325C10.0983 8.68425 10.0983 9.31725 9.70725 9.70725C9.31625 10.0983 8.68325 10.0983 8.29325 9.70725C8.13925 9.55425 5.00025 6.41425 5.00025 6.41425C5.00025 6.41425 1.86125 9.55325 1.70725 9.70725C1.31625 10.0983 0.68325 10.0983 0.29325 9.70725C-0.09775 9.31625 -0.09775 8.68325 0.29325 8.29325C0.44625 8.13925 3.58625 5.00025 3.58625 5.00025C3.58625 5.00025 0.44725 1.86125 0.29325 1.70725C-0.09775 1.31625 -0.09775 0.68325 0.29325 0.29325C0.68425 -0.09775 1.31725 -0.09775 1.70725 0.29325C1.86125 0.44625 5.00025 3.58625 5.00025 3.58625C5.00025 3.58625 8.13925 0.44725 8.29325 0.29325C8.68425 -0.09775 9.31725 -0.09775 9.70725 0.29325C10.0983 0.68425 10.0983 1.31725 9.70725 1.70725C9.55425 1.86125 6.41425 5.00025 6.41425 5.00025Z"
   }));
 }
 
 // src/components/Tooltip/index.tsx
-var import_react35 = __toModule(require_react());
+var import_react36 = __toModule(require_react());
 var import_ts_pattern2 = __toModule(require_lib());
 
 // src/lib/hooks/useEventListener/index.ts
-var import_react32 = __toModule(require_react());
+var import_react33 = __toModule(require_react());
 function useWindowListener(eventName, handler) {
-  const savedHandler = (0, import_react32.useRef)();
-  (0, import_react32.useEffect)(() => {
+  const savedHandler = (0, import_react33.useRef)();
+  (0, import_react33.useEffect)(() => {
     savedHandler.current = handler;
     const eventListener = (event) => {
       if (!!(savedHandler == null ? void 0 : savedHandler.current)) {
@@ -93568,24 +93595,24 @@ function useWindowListener(eventName, handler) {
 }
 
 // src/lib/hooks/useDelayCallback/index.ts
-var import_react33 = __toModule(require_react());
+var import_react34 = __toModule(require_react());
 function useDelayCallback(callback, delay = 0, deps = void 0, existing = "cancel") {
-  const ref = (0, import_react33.useRef)(null);
-  (0, import_react33.useEffect)(() => {
+  const ref = (0, import_react34.useRef)(null);
+  (0, import_react34.useEffect)(() => {
     return () => {
       if (ref.current) {
         window.clearTimeout(ref.current);
       }
     };
   }, []);
-  const cancel = (0, import_react33.useCallback)(() => {
+  const cancel = (0, import_react34.useCallback)(() => {
     if (ref.current) {
       window.clearTimeout(ref.current);
       ref.current = null;
     }
   }, []);
   return [
-    (0, import_react33.useCallback)((...args) => {
+    (0, import_react34.useCallback)((...args) => {
       if (ref.current && existing === "cancel") {
         window.clearTimeout(ref.current);
         ref.current = null;
@@ -93598,9 +93625,9 @@ function useDelayCallback(callback, delay = 0, deps = void 0, existing = "cancel
 }
 
 // src/lib/hooks/useOutsideClickHandler/index.ts
-var import_react34 = __toModule(require_react());
+var import_react35 = __toModule(require_react());
 function useOutsideClickHandler(refs, outsideClickHandler) {
-  return (0, import_react34.useEffect)(() => {
+  return (0, import_react35.useEffect)(() => {
     const handler = (event) => {
       if ((event == null ? void 0 : event.target) instanceof Node) {
         const isInside = refs.some((ref) => {
@@ -93642,15 +93669,15 @@ function TooltipUI(props) {
     const render = children;
     target = render({ hideTooltip, showTooltip });
   }
-  return /* @__PURE__ */ import_react35.default.createElement(import_react35.default.Fragment, null, modal && visible && /* @__PURE__ */ import_react35.default.createElement("div", {
+  return /* @__PURE__ */ import_react36.default.createElement(import_react36.default.Fragment, null, modal && visible && /* @__PURE__ */ import_react36.default.createElement("div", {
     className: "fixed z-20 top-0 left-0 right-0 bottom-0 bg-gray-900 opacity-10 dark:opacity-60 tooltip__modal"
-  }), /* @__PURE__ */ import_react35.default.createElement("div", {
+  }), /* @__PURE__ */ import_react36.default.createElement("div", {
     className: `tooltip ${className}`,
     onClick: onTargetClick,
     onMouseEnter: onTargetMouseEnter,
     onMouseLeave: onTargetMouseLeave,
     ref: targetRef
-  }, target), visible && /* @__PURE__ */ import_react35.default.createElement("div", {
+  }, target), visible && /* @__PURE__ */ import_react36.default.createElement("div", {
     className: "fixed z-30 tooltip__content",
     style: { top, left, bottom, right, width },
     ref: tooltipRef
@@ -93732,15 +93759,15 @@ function Tooltip(props) {
     yOffset = 0
   } = props;
   if (disabled) {
-    return /* @__PURE__ */ import_react35.default.createElement(import_react35.default.Fragment, null, children);
+    return /* @__PURE__ */ import_react36.default.createElement(import_react36.default.Fragment, null, children);
   }
   let { closeOn } = props;
   if (closeOn === void 0) {
     closeOn = openOn;
   }
-  const tooltipRef = (0, import_react35.useRef)(null);
-  const targetRef = (0, import_react35.useRef)(null);
-  const [state, setState] = (0, import_react35.useState)({ visible: false });
+  const tooltipRef = (0, import_react36.useRef)(null);
+  const targetRef = (0, import_react36.useRef)(null);
+  const [state, setState] = (0, import_react36.useState)({ visible: false });
   const [delayedShowTooltip, cancelShow] = useDelayCallback((position2) => {
     setState((s3) => __spreadProps(__spreadValues({}, s3), { position: position2, visible: true }));
     if (onOpen)
@@ -93751,7 +93778,7 @@ function Tooltip(props) {
     if (onClose)
       onClose();
   }, closeDelay, [onClose]);
-  const showTooltip = (0, import_react35.useCallback)((event) => {
+  const showTooltip = (0, import_react36.useCallback)((event) => {
     if (!event || event.type === "mouseenter" && openOn === "hover" || event.type === "click" && openOn === "click") {
       event == null ? void 0 : event.stopPropagation();
       event == null ? void 0 : event.preventDefault();
@@ -93767,18 +93794,18 @@ function Tooltip(props) {
       }));
     }
   }, [cancelHide, delayedShowTooltip, openOn, matchWidth, position, grow, targetRef == null ? void 0 : targetRef.current, xOffset, yOffset]);
-  const hideTooltip = (0, import_react35.useCallback)((event) => {
+  const hideTooltip = (0, import_react36.useCallback)((event) => {
     if (!event || event.type === "mouseleave" && closeOn === "hover" || event.type === "click" && closeOn === "click") {
       cancelShow();
       delayedHideTooltip();
     }
   }, [cancelShow, delayedHideTooltip, closeOn]);
-  useOutsideClickHandler([tooltipRef, targetRef], (0, import_react35.useCallback)(() => {
+  useOutsideClickHandler([tooltipRef, targetRef], (0, import_react36.useCallback)(() => {
     if (closeOn && ["hover", "click"].includes(closeOn)) {
       hideTooltip();
     }
   }, [closeOn, hideTooltip]));
-  (0, import_react35.useEffect)(() => {
+  (0, import_react36.useEffect)(() => {
     if (hideOnDocumentScroll) {
       document.addEventListener("scroll", delayedHideTooltip, true);
     }
@@ -93789,7 +93816,7 @@ function Tooltip(props) {
       hideTooltip();
     }
   });
-  return /* @__PURE__ */ import_react35.default.createElement(TooltipUI, {
+  return /* @__PURE__ */ import_react36.default.createElement(TooltipUI, {
     className,
     content,
     targetRef,
@@ -93807,7 +93834,7 @@ function Tooltip(props) {
 
 // src/lib/audio/index.tsx
 var import_mux = __toModule(require_mux());
-var import_react36 = __toModule(require_react());
+var import_react37 = __toModule(require_react());
 window.muxjs = import_mux.default;
 var shakaInstance = require_shaka_player_ui();
 var AudioPlayer = class {
@@ -94076,11 +94103,11 @@ var AudioPlayer = class {
     return this.errorInfo.error;
   }
 };
-var AudioPlayerContext = (0, import_react36.createContext)(new AudioPlayer());
+var AudioPlayerContext = (0, import_react37.createContext)(new AudioPlayer());
 function useAudioPlayer(withUpdates = true) {
-  const audioPlayer = (0, import_react36.useContext)(AudioPlayerContext);
-  const [_3, update] = (0, import_react36.useState)(null);
-  (0, import_react36.useEffect)(() => {
+  const audioPlayer = (0, import_react37.useContext)(AudioPlayerContext);
+  const [_3, update] = (0, import_react37.useState)(null);
+  (0, import_react37.useEffect)(() => {
     function onUpdate() {
       update({});
     }
@@ -94098,14 +94125,14 @@ function useAudioPlayer(withUpdates = true) {
 }
 
 // src/lib/hooks/useDrag/index.ts
-var import_react37 = __toModule(require_react());
+var import_react38 = __toModule(require_react());
 function useDrag(dragOpts) {
   const { dragTarget, onDragStart, onDragEnd } = dragOpts;
-  const [isDragging, setIsDragging] = (0, import_react37.useState)(false);
-  const [initialPos, setPosition] = (0, import_react37.useState)({ x: 0, y: 0 });
-  const [movePos, setMovement] = (0, import_react37.useState)({ x: 0, y: 0 });
-  const lastTouchPosition = (0, import_react37.useRef)(null);
-  (0, import_react37.useEffect)(() => {
+  const [isDragging, setIsDragging] = (0, import_react38.useState)(false);
+  const [initialPos, setPosition] = (0, import_react38.useState)({ x: 0, y: 0 });
+  const [movePos, setMovement] = (0, import_react38.useState)({ x: 0, y: 0 });
+  const lastTouchPosition = (0, import_react38.useRef)(null);
+  (0, import_react38.useEffect)(() => {
     function onMouseDown(event) {
       onDragStart == null ? void 0 : onDragStart(event, setPosition);
       setIsDragging(true);
@@ -94185,9 +94212,9 @@ function useDrag(dragOpts) {
 }
 
 // src/lib/hooks/useWindowSize/index.ts
-var import_react38 = __toModule(require_react());
+var import_react39 = __toModule(require_react());
 function useWindowSize() {
-  const [size, setSize] = (0, import_react38.useState)({
+  const [size, setSize] = (0, import_react39.useState)({
     height: window.innerHeight,
     width: window.innerWidth
   });
@@ -94195,7 +94222,7 @@ function useWindowSize() {
     height: window.innerHeight,
     width: window.innerWidth
   });
-  (0, import_react38.useLayoutEffect)(() => {
+  (0, import_react39.useLayoutEffect)(() => {
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -94256,66 +94283,66 @@ function PlaybarUI(props) {
     volume
   } = props;
   const isCustom = (eventMetaData == null ? void 0 : eventMetaData.eventType) === "custom";
-  return /* @__PURE__ */ import_react39.default.createElement("div", {
+  return /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "relative h-13 w-full flex flex-col justify-center mt-[-6px] z-30 playbar"
-  }, /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "bg-white absolute top-[9px] left-0 right-0 bottom-0 dark:bg-bluegray-7 dark:top-[6px]"
-  }), /* @__PURE__ */ import_react39.default.createElement("div", {
+  }), /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "bg-yellow-50 absolute top-[9px] left-0 bottom-0 bg-opacity-80 dark:bg-opacity-50 dark:bg-bluegray-5",
     style: { width: `${percentPlayed}%` }
-  }), /* @__PURE__ */ import_react39.default.createElement("div", {
+  }), /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "flex z-20 player_timeline"
-  }, /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "flex items-center justify-center px-2 text-xs select-none relative w-[65px]"
-  }, /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "absolute left-0 right-0 top-0 bottom-0 backdrop-filter backdrop-blur-[2px] bg-opacity-60 rounded-r-md"
-  }), /* @__PURE__ */ import_react39.default.createElement("span", {
+  }), /* @__PURE__ */ import_react40.default.createElement("span", {
     className: "z-10 relative font-mono text-yellow-800 opacity-60 dark:text-yellow-500"
-  }, toDurationString(currentTime))), /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, toDurationString(currentTime))), /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "flex flex-1 relative items-center",
     onClick: onClickTrack
-  }, /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "flex-1 h-[3px] bg-gray-200 dark:bg-bluegray-5"
-  }, /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "h-[3px] bg-yellow-400",
     style: { width: knobLeft }
-  })), /* @__PURE__ */ import_react39.default.createElement("div", {
+  })), /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "absolute rounded-lg mb-[1px] h-[16px] w-[16px] bg-blue-600 border-[3px] border-white cursor-grab active:cursor-grabbing hover:bg-blue-400 active:bg-blue-800 player_timeline__timeline_knob",
     style: { left: knobLeft },
     ref: knobRef
-  })), /* @__PURE__ */ import_react39.default.createElement("div", {
+  })), /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "px-2 text-xs select-none relative flex items-center justify-center w-[65px]"
-  }, /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "absolute left-0 right-0 top-0 bottom-0 backdrop-filter backdrop-blur-[2px] bg-opacity-60 rounded-l-md"
-  }), /* @__PURE__ */ import_react39.default.createElement("span", {
+  }), /* @__PURE__ */ import_react40.default.createElement("span", {
     className: "z-10 relative font-mono text-gray-500 opacity-60 dark:text-bluegray-4"
-  }, toDurationString(duration)))), /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, toDurationString(duration)))), /* @__PURE__ */ import_react40.default.createElement("div", {
     className: (0, import_classnames13.default)("z-20 flex h-[44px] pb-[6px] items-center justify-center player_controls", {
       "ml-2.5": !hideEventDetails
     })
-  }, !fixed && /* @__PURE__ */ import_react39.default.createElement(Button, {
+  }, !fixed && /* @__PURE__ */ import_react40.default.createElement(Button, {
     iconButton: true,
     onClick: clear,
     className: "flex-shrink-0 h-[30px] w-[30px] text-gray-500 mr-1"
-  }, /* @__PURE__ */ import_react39.default.createElement(XMark, {
+  }, /* @__PURE__ */ import_react40.default.createElement(XMark, {
     className: "w-2.5"
-  })), showSwap && /* @__PURE__ */ import_react39.default.createElement(Button, {
+  })), showSwap && /* @__PURE__ */ import_react40.default.createElement(Button, {
     iconButton: true,
     onClick: swap,
     className: "flex-shrink-0 h-[30px] w-[30px] text-gray-500 mr-1"
-  }, /* @__PURE__ */ import_react39.default.createElement(Swap, {
+  }, /* @__PURE__ */ import_react40.default.createElement(Swap, {
     className: "w-3"
-  })), (!hideEventDetails || showSwap) && /* @__PURE__ */ import_react39.default.createElement("div", {
+  })), (!hideEventDetails || showSwap) && /* @__PURE__ */ import_react40.default.createElement("div", {
     className: (0, import_classnames13.default)("flex flex-col h-[30px] justify-center flex-shrink-0 cursor-pointer ml-1 group relative", {
       "w-[72px]": !showFullDetails,
       "flex-1": showFullDetails
     }),
     onClick: onClickCalendar
-  }, /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "flex flex-col absolute inset-0"
-  }, isCustom && (eventMetaData == null ? void 0 : eventMetaData.title) ? /* @__PURE__ */ import_react39.default.createElement(Tooltip, {
+  }, isCustom && (eventMetaData == null ? void 0 : eventMetaData.title) ? /* @__PURE__ */ import_react40.default.createElement(Tooltip, {
     className: "flex items-end h-[12px] mt-[1px]",
-    content: /* @__PURE__ */ import_react39.default.createElement("div", {
+    content: /* @__PURE__ */ import_react40.default.createElement("div", {
       className: "bg-black bg-opacity-80 max-w-[300px] px-1.5 py-0.5 rounded text-sm text-white dark:bg-bluegray-4 dark:text-bluegray-7"
     }, prettyLineBreak(eventMetaData.title)),
     grow: "up-right",
@@ -94323,73 +94350,73 @@ function PlaybarUI(props) {
     openOn: "hover",
     position: "top-left",
     yOffset: 30
-  }, /* @__PURE__ */ import_react39.default.createElement("span", {
+  }, /* @__PURE__ */ import_react40.default.createElement("span", {
     className: "font-bold leading-none overflow-hidden select-none text-blue-600 text-ellipsis text-sm whitespace-nowrap group-active:text-blue-900 group-hover:text-blue-800"
-  }, ((_a = eventMetaData == null ? void 0 : eventMetaData.quote) == null ? void 0 : _a.localTicker) || eventMetaData.title)) : /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, ((_a = eventMetaData == null ? void 0 : eventMetaData.quote) == null ? void 0 : _a.localTicker) || eventMetaData.title)) : /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "flex items-end h-[12px] mt-[1px]"
-  }, /* @__PURE__ */ import_react39.default.createElement("span", {
+  }, /* @__PURE__ */ import_react40.default.createElement("span", {
     className: "select-none leading-none text-sm text-blue-600 font-bold overflow-hidden text-ellipsis whitespace-nowrap uppercase group-hover:text-blue-800 group-active:text-blue-900"
-  }, ((_b = eventMetaData == null ? void 0 : eventMetaData.quote) == null ? void 0 : _b.localTicker) || (eventMetaData == null ? void 0 : eventMetaData.title) || "Instrument"), /* @__PURE__ */ import_react39.default.createElement("span", {
+  }, ((_b = eventMetaData == null ? void 0 : eventMetaData.quote) == null ? void 0 : _b.localTicker) || (eventMetaData == null ? void 0 : eventMetaData.title) || "Instrument"), /* @__PURE__ */ import_react40.default.createElement("span", {
     className: "select-none truncate leading-none ml-1 mb-[1px] text-xxs uppercase tracking-widest text-gray-400 group-hover:text-gray-600 group-active:text-gray-800"
-  }, ((_d = (_c = eventMetaData == null ? void 0 : eventMetaData.quote) == null ? void 0 : _c.exchange) == null ? void 0 : _d.shortName) || "Exchange")), /* @__PURE__ */ import_react39.default.createElement("span", {
+  }, ((_d = (_c = eventMetaData == null ? void 0 : eventMetaData.quote) == null ? void 0 : _c.exchange) == null ? void 0 : _d.shortName) || "Exchange")), /* @__PURE__ */ import_react40.default.createElement("span", {
     className: "select-none truncate capitalize text-xs text-gray-500 group-hover:text-gray-700 group-active:text-gray-900"
-  }, (isCustom ? (eventMetaData == null ? void 0 : eventMetaData.createdBy) || ((_e2 = eventMetaData == null ? void 0 : eventMetaData.eventType) == null ? void 0 : _e2.replace(/_/g, " ")) : (_f = eventMetaData == null ? void 0 : eventMetaData.eventType) == null ? void 0 : _f.replace(/_/g, " ")) || "No Type Found", showFullDetails && eventMetaData.title ? ` \u2014 ${eventMetaData.title}` : ""))), /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, (isCustom ? (eventMetaData == null ? void 0 : eventMetaData.createdBy) || ((_e2 = eventMetaData == null ? void 0 : eventMetaData.eventType) == null ? void 0 : _e2.replace(/_/g, " ")) : (_f = eventMetaData == null ? void 0 : eventMetaData.eventType) == null ? void 0 : _f.replace(/_/g, " ")) || "No Type Found", showFullDetails && eventMetaData.title ? ` \u2014 ${eventMetaData.title}` : ""))), /* @__PURE__ */ import_react40.default.createElement("div", {
     className: (0, import_classnames13.default)("flex items-center flex-shrink-0 flex-1 justify-center", {
       "pr-1.5": !hideEventDetails
     })
-  }, /* @__PURE__ */ import_react39.default.createElement("button", {
+  }, /* @__PURE__ */ import_react40.default.createElement("button", {
     id: "playbar-toggleRate",
     tabIndex: 0,
     onClick: toggleRate,
     className: "select-none text-sm font-bold font-mono text-bluegray-1 hover:text-blue-600 active:text-blue-700 cursor-pointer px-2 dark:text-bluegray-4"
-  }, `${playbackRate.toFixed(2)}x`), /* @__PURE__ */ import_react39.default.createElement("button", {
+  }, `${playbackRate.toFixed(2)}x`), /* @__PURE__ */ import_react40.default.createElement("button", {
     id: "playbar-seekToStart",
     tabIndex: 0,
     onClick: seekToStart,
     className: "rotate-180 text-bluegray-1 hover:text-blue-600 active:text-blue-700 cursor-pointer px-2 dark:text-bluegray-4"
-  }, /* @__PURE__ */ import_react39.default.createElement(End, {
+  }, /* @__PURE__ */ import_react40.default.createElement(End, {
     className: "w-[12px]"
-  })), /* @__PURE__ */ import_react39.default.createElement("button", {
+  })), /* @__PURE__ */ import_react40.default.createElement("button", {
     id: "playbar-back15",
     tabIndex: 0,
     className: "text-bluegray-1 hover:text-blue-600 active:text-blue-700 cursor-pointer px-2 dark:text-bluegray-4",
     onClick: rewind
-  }, /* @__PURE__ */ import_react39.default.createElement(Back15, {
+  }, /* @__PURE__ */ import_react40.default.createElement(Back15, {
     className: "w-[16px]"
-  })), /* @__PURE__ */ import_react39.default.createElement(Button, {
+  })), /* @__PURE__ */ import_react40.default.createElement(Button, {
     kind: "primary",
     className: (0, import_classnames13.default)("flex relative items-center justify-center w-[32px] h-[32px] rounded-full mx-0.5"),
     onClick: togglePlayback
-  }, /* @__PURE__ */ import_react39.default.createElement("div", null, isPlaying ? /* @__PURE__ */ import_react39.default.createElement(Pause, {
+  }, /* @__PURE__ */ import_react40.default.createElement("div", null, isPlaying ? /* @__PURE__ */ import_react40.default.createElement(Pause, {
     className: "w-3"
-  }) : isLoading ? /* @__PURE__ */ import_react39.default.createElement("div", {
+  }) : isLoading ? /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "absolute inset-0"
-  }, /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "absolute inset-0 rounded-full border-4 border-blue-300 opacity-25"
-  }), /* @__PURE__ */ import_react39.default.createElement("div", {
+  }), /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "absolute inset-0 rounded-full border-4 border-t-orange-600 animate-spin"
-  })) : /* @__PURE__ */ import_react39.default.createElement(Play, {
+  })) : /* @__PURE__ */ import_react40.default.createElement(Play, {
     className: "ml-0.5 w-3"
-  }))), /* @__PURE__ */ import_react39.default.createElement("button", {
+  }))), /* @__PURE__ */ import_react40.default.createElement("button", {
     id: "playbar-forward15",
     tabIndex: 0,
     className: "text-bluegray-1 hover:text-blue-600 active:text-blue-700 cursor-pointer px-2 dark:text-bluegray-4",
     onClick: fastForward
-  }, /* @__PURE__ */ import_react39.default.createElement(Forward15, {
+  }, /* @__PURE__ */ import_react40.default.createElement(Forward15, {
     className: "w-[16px]"
-  })), /* @__PURE__ */ import_react39.default.createElement("button", {
+  })), /* @__PURE__ */ import_react40.default.createElement("button", {
     id: "playbar-seekToEnd",
     tabIndex: 0,
     onClick: seekToEnd,
     className: "text-bluegray-1 hover:text-blue-600 active:text-blue-700 cursor-pointer px-2 dark:text-bluegray-4"
-  }, /* @__PURE__ */ import_react39.default.createElement(End, {
+  }, /* @__PURE__ */ import_react40.default.createElement(End, {
     className: "w-[12px]"
-  })), /* @__PURE__ */ import_react39.default.createElement(Tooltip, {
+  })), /* @__PURE__ */ import_react40.default.createElement(Tooltip, {
     yOffset: 66,
     xOffset: -53,
-    content: /* @__PURE__ */ import_react39.default.createElement("div", {
+    content: /* @__PURE__ */ import_react40.default.createElement("div", {
       className: "flex items-center justify-center p-2 rounded-xl bg-white -rotate-90 player_timeline__volume_slider"
-    }, /* @__PURE__ */ import_react39.default.createElement("input", {
+    }, /* @__PURE__ */ import_react40.default.createElement("input", {
       tabIndex: 0,
       defaultValue: volume,
       onChange: (e2) => setVolume(parseFloat(e2.target.value)),
@@ -94403,42 +94430,42 @@ function PlaybarUI(props) {
     grow: "up-left",
     openOn: "click",
     position: "top-right"
-  }, /* @__PURE__ */ import_react39.default.createElement("button", {
+  }, /* @__PURE__ */ import_react40.default.createElement("button", {
     className: "text-yellow-500 px-2 hover:text-yellow-600 active:text-yellow-800 cursor-pointer"
-  }, volume > 0.6 ? /* @__PURE__ */ import_react39.default.createElement(SpeakerLoud, {
+  }, volume > 0.6 ? /* @__PURE__ */ import_react40.default.createElement(SpeakerLoud, {
     className: "w-[18px]"
-  }) : volume === 0 ? /* @__PURE__ */ import_react39.default.createElement(SpeakerMute, {
+  }) : volume === 0 ? /* @__PURE__ */ import_react40.default.createElement(SpeakerMute, {
     className: "w-[18px]"
-  }) : /* @__PURE__ */ import_react39.default.createElement(Speaker, {
+  }) : /* @__PURE__ */ import_react40.default.createElement(Speaker, {
     className: "w-[14px] mr-[4px]"
-  })))), showFullDetails && /* @__PURE__ */ import_react39.default.createElement("div", {
+  })))), showFullDetails && /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "flex-1"
-  }), error && !isPlaying && /* @__PURE__ */ import_react39.default.createElement("div", {
+  }), error && !isPlaying && /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "absolute py-2 px-2.5 backdrop-filter backdrop-blur-md rounded-lg bg-red-200 bg-opacity-30"
-  }, /* @__PURE__ */ import_react39.default.createElement("div", {
+  }, /* @__PURE__ */ import_react40.default.createElement("div", {
     className: "text-center text-red-700 text-xs"
   }, "There was an error playing audio."))));
 }
 function usePlaybarDrag(audioPlayer) {
   var _a, _b, _c;
-  const knobRef = (0, import_react39.useRef)(null);
+  const knobRef = (0, import_react40.useRef)(null);
   useWindowSize();
   const knobTrackWidth = ((_b = (_a = knobRef.current) == null ? void 0 : _a.parentElement) == null ? void 0 : _b.getBoundingClientRect().width) || 0;
   const knobWidth = ((_c = knobRef.current) == null ? void 0 : _c.getBoundingClientRect().width) || 0;
   const trackWidth = Math.max(0, knobTrackWidth - knobWidth);
   const [isDragging, dragXOffset] = useDrag({
     dragTarget: knobRef,
-    onDragStart: (0, import_react39.useCallback)((_event, setPosition) => {
+    onDragStart: (0, import_react40.useCallback)((_event, setPosition) => {
       var _a2;
       setPosition({ x: ((_a2 = knobRef.current) == null ? void 0 : _a2.offsetLeft) || 0, y: 0 });
     }, [knobRef.current]),
-    onDragEnd: (0, import_react39.useCallback)(() => {
+    onDragEnd: (0, import_react40.useCallback)(() => {
       var _a2;
       const leftOffset = Math.max(0, ((_a2 = knobRef.current) == null ? void 0 : _a2.offsetLeft) || 0);
       audioPlayer.displaySeek(leftOffset / trackWidth * audioPlayer.displayDuration);
     }, [knobRef.current, trackWidth])
   });
-  const onClickTrack = (0, import_react39.useCallback)((event) => {
+  const onClickTrack = (0, import_react40.useCallback)((event) => {
     var _a2;
     const trackElem = (_a2 = knobRef.current) == null ? void 0 : _a2.parentElement;
     const trackXOffset = (trackElem == null ? void 0 : trackElem.getBoundingClientRect().left) || 0;
@@ -94451,10 +94478,10 @@ function usePlaybarDrag(audioPlayer) {
   return [knobRef, knobLeft, onClickTrack, percentPlayed];
 }
 function usePlayer(id, url, offset = 0, metaData) {
-  const [isLoading, setIsLoading] = (0, import_react39.useState)(false);
+  const [isLoading, setIsLoading] = (0, import_react40.useState)(false);
   const audioPlayer = useAudioPlayer();
   const track = useTrack();
-  (0, import_react39.useEffect)(() => {
+  (0, import_react40.useEffect)(() => {
     if (id && !audioPlayer.playing(null)) {
       (() => __async(this, null, function* () {
         yield audioPlayer.init({ id, url: url || "", offset, metaData });
@@ -94471,7 +94498,7 @@ function usePlayer(id, url, offset = 0, metaData) {
   const isPlaying = audioPlayer.playing(null);
   const isPlayingAnotherEvent = isPlaying && id && !audioPlayer.playing(id);
   const bus = useMessageBus();
-  const togglePlayback = (0, import_react39.useCallback)(() => {
+  const togglePlayback = (0, import_react40.useCallback)(() => {
     const activeMetaData = metaData || (audioPlayer == null ? void 0 : audioPlayer.metaData);
     if (isPlaying) {
       void track("Click", "Audio Pause", { eventId: id, url });
@@ -94517,27 +94544,27 @@ function usePlayer(id, url, offset = 0, metaData) {
       }, "out");
     }
   }, [isPlaying]);
-  const fastForward = (0, import_react39.useCallback)(() => {
+  const fastForward = (0, import_react40.useCallback)(() => {
     void track("Click", "Audio Fast Forward", { eventId: id, url });
     audioPlayer.ff(15);
   }, []);
-  const rewind = (0, import_react39.useCallback)(() => {
+  const rewind = (0, import_react40.useCallback)(() => {
     void track("Click", "Audio Rewind", { eventId: id, url });
     audioPlayer.rewind(15);
   }, []);
-  const seekToStart = (0, import_react39.useCallback)(() => {
+  const seekToStart = (0, import_react40.useCallback)(() => {
     void track("Click", "Audio Start", { eventId: id, url });
     audioPlayer.seekToStart();
   }, []);
-  const seekToEnd = (0, import_react39.useCallback)(() => {
+  const seekToEnd = (0, import_react40.useCallback)(() => {
     void track("Click", "Audio Over", { eventId: id, url });
     audioPlayer.seekToEnd();
   }, []);
-  const toggleRate = (0, import_react39.useCallback)(() => {
+  const toggleRate = (0, import_react40.useCallback)(() => {
     void track("Click", "Audio Playback Rate", { eventId: id, url });
     audioPlayer.togglePlaybackRate();
   }, []);
-  const clear = (0, import_react39.useCallback)(() => {
+  const clear = (0, import_react40.useCallback)(() => {
     void track("Click", "Audio Stop", { eventId: id, url });
     audioPlayer.clear();
     if (audioPlayer.playingStartTime) {
@@ -94548,7 +94575,7 @@ function usePlayer(id, url, offset = 0, metaData) {
       audioPlayer.setPlayingStartTime(0);
     }
   }, [audioPlayer.playingStartTime]);
-  const swap = (0, import_react39.useCallback)(() => {
+  const swap = (0, import_react40.useCallback)(() => {
     if (id) {
       audioPlayer.clear();
       if (audioPlayer.playingStartTime) {
@@ -94561,7 +94588,7 @@ function usePlayer(id, url, offset = 0, metaData) {
       void audioPlayer.play({ id, url: url || "", offset, metaData });
     }
   }, [audioPlayer.playingStartTime, id, url, offset, ...Object.values(metaData || {})]);
-  (0, import_react39.useEffect)(() => {
+  (0, import_react40.useEffect)(() => {
     if (isPlaying && isLoading) {
       setIsLoading(false);
     }
@@ -94600,13 +94627,13 @@ function Playbar(props) {
     toggleRate
   } = usePlayer(id, url, offset, metaData);
   const [knobRef, knobLeft, onClickTrack, percentPlayed] = usePlaybarDrag(audioPlayer);
-  const onClickCalendar = (0, import_react39.useCallback)((event) => {
+  const onClickCalendar = (0, import_react40.useCallback)((event) => {
     var _a;
     return (_a = props.onClickCalendar) == null ? void 0 : _a.call(props, event, { value: audioPlayer.id });
   }, [audioPlayer.id]);
   if (!isActive || hidePlayer)
     return null;
-  return /* @__PURE__ */ import_react39.default.createElement(PlaybarUI, {
+  return /* @__PURE__ */ import_react40.default.createElement(PlaybarUI, {
     clear,
     currentTime: audioPlayer.displayCurrentTime,
     duration: audioPlayer.displayDuration,
@@ -94637,15 +94664,15 @@ function Playbar(props) {
 }
 
 // src/components/Svg/Chevron.tsx
-var import_react40 = __toModule(require_react());
+var import_react41 = __toModule(require_react());
 var import_classnames14 = __toModule(require_classnames());
 function Chevron({ className, alt = "Chevron" }) {
-  return /* @__PURE__ */ import_react40.default.createElement("svg", {
+  return /* @__PURE__ */ import_react41.default.createElement("svg", {
     className: (0, import_classnames14.default)(className, "fill-current", "Svg", "Svg__chevron"),
     width: "100%",
     viewBox: "0 0 8 5",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react40.default.createElement("title", null, alt), /* @__PURE__ */ import_react40.default.createElement("path", {
+  }, /* @__PURE__ */ import_react41.default.createElement("title", null, alt), /* @__PURE__ */ import_react41.default.createElement("path", {
     fillRule: "evenodd",
     clipRule: "evenodd",
     d: "M0.292893 0.292893C0.683417 -0.0976311 1.31658 -0.0976311 1.70711 0.292893L4 2.58579L6.29289 0.292893C6.68342 -0.0976311 7.31658 -0.0976311 7.70711 0.292893C8.09763 0.683417 8.09763 1.31658 7.70711 1.70711L4.70711 4.70711C4.31658 5.09763 3.68342 5.09763 3.29289 4.70711L0.292893 1.70711C-0.0976311 1.31658 -0.0976311 0.683417 0.292893 0.292893Z"
@@ -94653,15 +94680,15 @@ function Chevron({ className, alt = "Chevron" }) {
 }
 
 // src/components/Svg/Close.tsx
-var import_react41 = __toModule(require_react());
+var import_react42 = __toModule(require_react());
 var import_classnames15 = __toModule(require_classnames());
 function Close({ className, alt = "Close" }) {
-  return /* @__PURE__ */ import_react41.default.createElement("svg", {
+  return /* @__PURE__ */ import_react42.default.createElement("svg", {
     className: (0, import_classnames15.default)(className, "fill-current", "Svg", "Svg__close"),
     width: "100%",
     viewBox: "0 0 16 16",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react41.default.createElement("title", null, alt), /* @__PURE__ */ import_react41.default.createElement("path", {
+  }, /* @__PURE__ */ import_react42.default.createElement("title", null, alt), /* @__PURE__ */ import_react42.default.createElement("path", {
     fillRule: "evenodd",
     clipRule: "evenodd",
     d: "M8 16C10.1217 16 12.1566 15.1571 13.6569 13.6569C15.1571 12.1566 16 10.1217 16 8C16 5.87827 15.1571 3.84344 13.6569 2.34315C12.1566 0.842855 10.1217 0 8 0C5.87827 0 3.84344 0.842855 2.34315 2.34315C0.842855 3.84344 0 5.87827 0 8C0 10.1217 0.842855 12.1566 2.34315 13.6569C3.84344 15.1571 5.87827 16 8 16ZM6.707 5.293C6.5184 5.11084 6.2658 5.01005 6.0036 5.01233C5.7414 5.0146 5.49059 5.11977 5.30518 5.30518C5.11977 5.49059 5.0146 5.7414 5.01233 6.0036C5.01005 6.2658 5.11084 6.5184 5.293 6.707L6.586 8L5.293 9.293C5.19749 9.38525 5.12131 9.49559 5.0689 9.6176C5.01649 9.7396 4.9889 9.87082 4.98775 10.0036C4.9866 10.1364 5.0119 10.2681 5.06218 10.391C5.11246 10.5139 5.18671 10.6255 5.2806 10.7194C5.3745 10.8133 5.48615 10.8875 5.60905 10.9378C5.73194 10.9881 5.86362 11.0134 5.9964 11.0123C6.12918 11.0111 6.2604 10.9835 6.3824 10.9311C6.50441 10.8787 6.61475 10.8025 6.707 10.707L8 9.414L9.293 10.707C9.4816 10.8892 9.7342 10.99 9.9964 10.9877C10.2586 10.9854 10.5094 10.8802 10.6948 10.6948C10.8802 10.5094 10.9854 10.2586 10.9877 9.9964C10.99 9.7342 10.8892 9.4816 10.707 9.293L9.414 8L10.707 6.707C10.8892 6.5184 10.99 6.2658 10.9877 6.0036C10.9854 5.7414 10.8802 5.49059 10.6948 5.30518C10.5094 5.11977 10.2586 5.0146 9.9964 5.01233C9.7342 5.01005 9.4816 5.11084 9.293 5.293L8 6.586L6.707 5.293Z"
@@ -94669,7 +94696,7 @@ function Close({ className, alt = "Close" }) {
 }
 
 // src/lib/hooks/useAutoScroll/index.ts
-var import_react42 = __toModule(require_react());
+var import_react43 = __toModule(require_react());
 function isVisible(container2, target) {
   const targetPosition = target.getBoundingClientRect();
   const containerPosition = container2.getBoundingClientRect();
@@ -94718,13 +94745,13 @@ function useAutoScroll(opts) {
     behavior = "smooth",
     offset = { top: 0, bottom: 0 }
   } = opts || {};
-  const [scrollContainer, scrollContainerRef] = (0, import_react42.useState)(null);
-  const [target, targetRef] = (0, import_react42.useState)(null);
-  const isAutoScrolling = (0, import_react42.useRef)(null);
-  const pauseAutoScroll = (0, import_react42.useRef)(false);
-  const forceScroll = (0, import_react42.useRef)(false);
-  const initialScroll = (0, import_react42.useRef)(true);
-  const scrollToCurrentRef = (0, import_react42.useCallback)(() => {
+  const [scrollContainer, scrollContainerRef] = (0, import_react43.useState)(null);
+  const [target, targetRef] = (0, import_react43.useState)(null);
+  const isAutoScrolling = (0, import_react43.useRef)(null);
+  const pauseAutoScroll = (0, import_react43.useRef)(false);
+  const forceScroll = (0, import_react43.useRef)(false);
+  const initialScroll = (0, import_react43.useRef)(true);
+  const scrollToCurrentRef = (0, import_react43.useCallback)(() => {
     if (!skip && scrollContainer && target) {
       void function() {
         return __async(this, null, function* () {
@@ -94744,7 +94771,7 @@ function useAutoScroll(opts) {
     offset.top,
     offset.bottom
   ]);
-  (0, import_react42.useEffect)(() => {
+  (0, import_react43.useEffect)(() => {
     function onScroll() {
       maybePauseAutoScroll();
     }
@@ -94774,7 +94801,7 @@ function useAutoScroll(opts) {
     forceScroll,
     pauseOnUserScroll
   ]);
-  (0, import_react42.useEffect)(() => {
+  (0, import_react43.useEffect)(() => {
     if (forceScroll.current && target) {
       scrollToCurrentRef();
       if (forceScroll.current) {
@@ -94782,12 +94809,12 @@ function useAutoScroll(opts) {
       }
     }
   }, [target, scrollToCurrentRef]);
-  const forceNextScroll = (0, import_react42.useCallback)(() => {
+  const forceNextScroll = (0, import_react43.useCallback)(() => {
     if (!forceScroll.current) {
       forceScroll.current = true;
     }
   }, [forceScroll]);
-  const scroll = (0, import_react42.useCallback)((opts2) => {
+  const scroll = (0, import_react43.useCallback)((opts2) => {
     const { top, onlyIfNeeded = false } = opts2 || {};
     if (top === void 0) {
       if (scrollContainer && target && (!onlyIfNeeded || !isVisible(scrollContainer, target))) {
@@ -94801,7 +94828,7 @@ function useAutoScroll(opts) {
 }
 
 // src/lib/hooks/useChangeHandlers/index.ts
-var import_react43 = __toModule(require_react());
+var import_react44 = __toModule(require_react());
 
 // src/types/generated.ts
 var ChatSessionStatus = /* @__PURE__ */ ((ChatSessionStatus2) => {
@@ -95742,16 +95769,16 @@ var LatestParagraphsDocument = lib_default`
 
 // src/lib/hooks/useChangeHandlers/index.ts
 function useChangeHandlers(initialState) {
-  const [state, setState] = (0, import_react43.useState)(initialState);
+  const [state, setState] = (0, import_react44.useState)(initialState);
   const handlers = {};
-  const mergeState = (0, import_react43.useCallback)((newState) => setState((prevState) => {
+  const mergeState = (0, import_react44.useCallback)((newState) => setState((prevState) => {
     if (typeof newState === "function") {
       return __spreadValues(__spreadValues({}, prevState), newState(prevState));
     }
     return __spreadValues(__spreadValues({}, prevState), newState);
   }), [setState]);
   for (const key in state) {
-    handlers[key] = (0, import_react43.useCallback)((_3, change) => mergeState({ [key]: change.value }), [state]);
+    handlers[key] = (0, import_react44.useCallback)((_3, change) => mergeState({ [key]: change.value }), [state]);
   }
   return {
     state,
@@ -95762,15 +95789,15 @@ function useChangeHandlers(initialState) {
 }
 
 // src/lib/hooks/useElementSize/index.ts
-var import_react44 = __toModule(require_react());
+var import_react45 = __toModule(require_react());
 function useElementSize() {
-  const ref = (0, import_react44.useRef)(null);
-  const [size, setSize] = (0, import_react44.useState)({
+  const ref = (0, import_react45.useRef)(null);
+  const [size, setSize] = (0, import_react45.useState)({
     height: 0,
     width: 0
   });
   const windowSize = useWindowSize();
-  (0, import_react44.useLayoutEffect)(() => {
+  (0, import_react45.useLayoutEffect)(() => {
     var _a, _b, _c, _d;
     if (((_a = ref.current) == null ? void 0 : _a.clientHeight) && ((_b = ref.current) == null ? void 0 : _b.clientWidth)) {
       setSize({ height: (_c = ref.current) == null ? void 0 : _c.clientHeight, width: (_d = ref.current) == null ? void 0 : _d.clientWidth });
@@ -95780,12 +95807,12 @@ function useElementSize() {
 }
 
 // node_modules/@dnd-kit/utilities/dist/utilities.esm.js
-var import_react45 = __toModule(require_react());
+var import_react46 = __toModule(require_react());
 function useCombinedRefs() {
   for (var _len = arguments.length, refs = new Array(_len), _key = 0; _key < _len; _key++) {
     refs[_key] = arguments[_key];
   }
-  return (0, import_react45.useMemo)(() => (node) => {
+  return (0, import_react46.useMemo)(() => (node) => {
     refs.forEach((ref) => ref(node));
   }, refs);
 }
@@ -95843,13 +95870,13 @@ function getOwnerDocument(target) {
   }
   return document;
 }
-var useIsomorphicLayoutEffect = canUseDOM ? import_react45.useLayoutEffect : import_react45.useEffect;
+var useIsomorphicLayoutEffect = canUseDOM ? import_react46.useLayoutEffect : import_react46.useEffect;
 function useEvent(handler) {
-  const handlerRef = (0, import_react45.useRef)(handler);
+  const handlerRef = (0, import_react46.useRef)(handler);
   useIsomorphicLayoutEffect(() => {
     handlerRef.current = handler;
   });
-  return (0, import_react45.useCallback)(function() {
+  return (0, import_react46.useCallback)(function() {
     for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
       args[_key] = arguments[_key];
     }
@@ -95860,7 +95887,7 @@ function useLatestValue(value, dependencies) {
   if (dependencies === void 0) {
     dependencies = [value];
   }
-  const valueRef = (0, import_react45.useRef)(value);
+  const valueRef = (0, import_react46.useRef)(value);
   useIsomorphicLayoutEffect(() => {
     if (valueRef.current !== value) {
       valueRef.current = value;
@@ -95870,8 +95897,8 @@ function useLatestValue(value, dependencies) {
 }
 function useNodeRef(onChange) {
   const onChangeHandler = useEvent(onChange);
-  const node = (0, import_react45.useRef)(null);
-  const setNodeRef = (0, import_react45.useCallback)((element) => {
+  const node = (0, import_react46.useRef)(null);
+  const setNodeRef = (0, import_react46.useCallback)((element) => {
     if (element !== node.current) {
       onChangeHandler == null ? void 0 : onChangeHandler(element, node.current);
     }
@@ -95881,7 +95908,7 @@ function useNodeRef(onChange) {
 }
 var ids = {};
 function useUniqueId(prefix2, value) {
-  return (0, import_react45.useMemo)(() => {
+  return (0, import_react46.useMemo)(() => {
     if (value) {
       return value;
     }
@@ -96006,14 +96033,14 @@ var CSS = /* @__PURE__ */ Object.freeze({
 });
 
 // node_modules/@dnd-kit/sortable/dist/sortable.esm.js
-var import_react48 = __toModule(require_react());
+var import_react49 = __toModule(require_react());
 
 // node_modules/@dnd-kit/core/dist/core.esm.js
-var import_react47 = __toModule(require_react());
+var import_react48 = __toModule(require_react());
 var import_react_dom = __toModule(require_react_dom());
 
 // node_modules/@dnd-kit/core/node_modules/@dnd-kit/accessibility/dist/accessibility.esm.js
-var import_react46 = __toModule(require_react());
+var import_react47 = __toModule(require_react());
 
 // node_modules/@dnd-kit/core/dist/core.esm.js
 var Action;
@@ -96883,7 +96910,7 @@ function useResizeObserver(_ref) {
     disabled
   } = _ref;
   const handleResize = useEvent(callback);
-  const resizeObserver = (0, import_react47.useMemo)(() => {
+  const resizeObserver = (0, import_react48.useMemo)(() => {
     if (disabled || typeof window === "undefined" || typeof window.ResizeObserver === "undefined") {
       return void 0;
     }
@@ -96892,13 +96919,13 @@ function useResizeObserver(_ref) {
     } = window;
     return new ResizeObserver2(handleResize);
   }, [disabled]);
-  (0, import_react47.useEffect)(() => {
+  (0, import_react48.useEffect)(() => {
     return () => resizeObserver == null ? void 0 : resizeObserver.disconnect();
   }, [resizeObserver]);
   return resizeObserver;
 }
 function useSyntheticListeners(listeners, id) {
-  return (0, import_react47.useMemo)(() => {
+  return (0, import_react48.useMemo)(() => {
     return listeners.reduce((acc, _ref) => {
       let {
         eventName,
@@ -96937,8 +96964,8 @@ var defaultInternalContext = {
   over: null,
   measureDroppableContainers: noop2
 };
-var InternalContext = /* @__PURE__ */ (0, import_react47.createContext)(defaultInternalContext);
-var ActiveDraggableContext = /* @__PURE__ */ (0, import_react47.createContext)(__spreadProps(__spreadValues({}, defaultCoordinates), {
+var InternalContext = /* @__PURE__ */ (0, import_react48.createContext)(defaultInternalContext);
+var ActiveDraggableContext = /* @__PURE__ */ (0, import_react48.createContext)(__spreadProps(__spreadValues({}, defaultCoordinates), {
   scaleX: 1,
   scaleY: 1
 }));
@@ -96948,7 +96975,7 @@ var Status;
   Status2[Status2["Initializing"] = 1] = "Initializing";
   Status2[Status2["Initialized"] = 2] = "Initialized";
 })(Status || (Status = {}));
-var NullContext = /* @__PURE__ */ (0, import_react47.createContext)(null);
+var NullContext = /* @__PURE__ */ (0, import_react48.createContext)(null);
 var defaultRole = "button";
 var ID_PREFIX = "Droppable";
 function useDraggable(_ref) {
@@ -96967,14 +96994,14 @@ function useDraggable(_ref) {
     ariaDescribedById,
     draggableNodes,
     over
-  } = (0, import_react47.useContext)(InternalContext);
+  } = (0, import_react48.useContext)(InternalContext);
   const {
     role = defaultRole,
     roleDescription = "draggable",
     tabIndex = 0
   } = attributes != null ? attributes : {};
   const isDragging = (active == null ? void 0 : active.id) === id;
-  const transform = (0, import_react47.useContext)(isDragging ? ActiveDraggableContext : NullContext);
+  const transform = (0, import_react48.useContext)(isDragging ? ActiveDraggableContext : NullContext);
   const [node, setNodeRef] = useNodeRef();
   const [activatorNode, setActivatorNodeRef] = useNodeRef();
   const listeners = useSyntheticListeners(activators, id);
@@ -96994,7 +97021,7 @@ function useDraggable(_ref) {
       }
     };
   }, [draggableNodes, id]);
-  const memoizedAttributes = (0, import_react47.useMemo)(() => ({
+  const memoizedAttributes = (0, import_react48.useMemo)(() => ({
     role,
     tabIndex,
     "aria-disabled": disabled,
@@ -97033,20 +97060,20 @@ function useDroppable(_ref) {
     dispatch,
     over,
     measureDroppableContainers
-  } = (0, import_react47.useContext)(InternalContext);
-  const previous = (0, import_react47.useRef)({
+  } = (0, import_react48.useContext)(InternalContext);
+  const previous = (0, import_react48.useRef)({
     disabled
   });
-  const resizeObserverConnected = (0, import_react47.useRef)(false);
-  const rect = (0, import_react47.useRef)(null);
-  const callbackId = (0, import_react47.useRef)(null);
+  const resizeObserverConnected = (0, import_react48.useRef)(false);
+  const rect = (0, import_react48.useRef)(null);
+  const callbackId = (0, import_react48.useRef)(null);
   const {
     disabled: resizeObserverDisabled,
     updateMeasurementsFor,
     timeout: resizeObserverTimeout
   } = __spreadValues(__spreadValues({}, defaultResizeObserverConfig), resizeObserverConfig);
   const ids2 = useLatestValue(updateMeasurementsFor != null ? updateMeasurementsFor : id);
-  const handleResize = (0, import_react47.useCallback)(() => {
+  const handleResize = (0, import_react48.useCallback)(() => {
     if (!resizeObserverConnected.current) {
       resizeObserverConnected.current = true;
       return;
@@ -97063,7 +97090,7 @@ function useDroppable(_ref) {
     callback: handleResize,
     disabled: resizeObserverDisabled || !active
   });
-  const handleNodeChange = (0, import_react47.useCallback)((newElement, previousElement) => {
+  const handleNodeChange = (0, import_react48.useCallback)((newElement, previousElement) => {
     if (!resizeObserver) {
       return;
     }
@@ -97077,7 +97104,7 @@ function useDroppable(_ref) {
   }, [resizeObserver]);
   const [nodeRef, setNodeRef] = useNodeRef(handleNodeChange);
   const dataRef = useLatestValue(data);
-  (0, import_react47.useEffect)(() => {
+  (0, import_react48.useEffect)(() => {
     if (!resizeObserver || !nodeRef.current) {
       return;
     }
@@ -97103,7 +97130,7 @@ function useDroppable(_ref) {
       id
     });
   }, [id]);
-  (0, import_react47.useEffect)(() => {
+  (0, import_react48.useEffect)(() => {
     if (disabled !== previous.current.disabled) {
       dispatch({
         type: Action.SetDroppableDisabled,
@@ -97154,7 +97181,7 @@ var rectSortingStrategy = (_ref) => {
   };
 };
 var ID_PREFIX2 = "Sortable";
-var Context6 = /* @__PURE__ */ import_react48.default.createContext({
+var Context7 = /* @__PURE__ */ import_react49.default.createContext({
   activeIndex: -1,
   containerId: ID_PREFIX2,
   disableTransforms: false,
@@ -97220,8 +97247,8 @@ function useDerivedTransform(_ref) {
     node,
     rect
   } = _ref;
-  const [derivedTransform, setDerivedtransform] = (0, import_react48.useState)(null);
-  const previousIndex = (0, import_react48.useRef)(index);
+  const [derivedTransform, setDerivedtransform] = (0, import_react49.useState)(null);
+  const previousIndex = (0, import_react49.useRef)(index);
   useIsomorphicLayoutEffect(() => {
     if (!disabled && index !== previousIndex.current && node.current) {
       const initial = rect.current;
@@ -97244,7 +97271,7 @@ function useDerivedTransform(_ref) {
       previousIndex.current = index;
     }
   }, [disabled, index, node, rect]);
-  (0, import_react48.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     if (derivedTransform) {
       setDerivedtransform(null);
     }
@@ -97273,17 +97300,17 @@ function useSortable(_ref) {
     overIndex,
     useDragOverlay,
     strategy: globalStrategy
-  } = (0, import_react48.useContext)(Context6);
+  } = (0, import_react49.useContext)(Context7);
   const disabled = normalizeLocalDisabled(localDisabled, globalDisabled);
   const index = items.indexOf(id);
-  const data = (0, import_react48.useMemo)(() => __spreadValues({
+  const data = (0, import_react49.useMemo)(() => __spreadValues({
     sortable: {
       containerId,
       index,
       items
     }
   }, customData), [containerId, customData, index, items]);
-  const itemsAfterCurrentSortable = (0, import_react48.useMemo)(() => items.slice(items.indexOf(id)), [items, id]);
+  const itemsAfterCurrentSortable = (0, import_react49.useMemo)(() => items.slice(items.indexOf(id)), [items, id]);
   const {
     rect,
     node,
@@ -97334,7 +97361,7 @@ function useSortable(_ref) {
     overIndex
   }) : index;
   const activeId = active == null ? void 0 : active.id;
-  const previous = (0, import_react48.useRef)({
+  const previous = (0, import_react49.useRef)({
     activeId,
     items,
     newIndex,
@@ -97361,7 +97388,7 @@ function useSortable(_ref) {
     node,
     rect
   });
-  (0, import_react48.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     if (isSorting && previous.current.newIndex !== newIndex) {
       previous.current.newIndex = newIndex;
     }
@@ -97372,7 +97399,7 @@ function useSortable(_ref) {
       previous.current.items = items;
     }
   }, [isSorting, newIndex, containerId, items]);
-  (0, import_react48.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     if (activeId === previous.current.activeId) {
       return;
     }
@@ -97439,20 +97466,20 @@ function normalizeLocalDisabled(localDisabled, globalDisabled) {
 var directions = [KeyboardCode.Down, KeyboardCode.Right, KeyboardCode.Up, KeyboardCode.Left];
 
 // src/modules/Transcript/EmptyMessage/index.tsx
-var import_react52 = __toModule(require_react());
+var import_react53 = __toModule(require_react());
 var import_ts_pattern3 = __toModule(require_lib());
 
 // src/components/Svg/Check.tsx
-var import_react49 = __toModule(require_react());
+var import_react50 = __toModule(require_react());
 var import_classnames16 = __toModule(require_classnames());
 function Check({ className, alt = "Check" }) {
-  return /* @__PURE__ */ import_react49.default.createElement("svg", {
+  return /* @__PURE__ */ import_react50.default.createElement("svg", {
     className: (0, import_classnames16.default)(className, "fill-current", "Svg", "Svg__check"),
     width: "100%",
     viewBox: "0 0 8 6",
     fill: "none",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react49.default.createElement("title", null, alt), /* @__PURE__ */ import_react49.default.createElement("path", {
+  }, /* @__PURE__ */ import_react50.default.createElement("title", null, alt), /* @__PURE__ */ import_react50.default.createElement("path", {
     fillRule: "evenodd",
     clipRule: "evenodd",
     d: "M7.69471 1.69471C7.87687 1.50611 7.97766 1.25351 7.97539 0.991311C7.97311 0.729114 7.86794 0.478302 7.68253 0.292894C7.49712 0.107485 7.24631 0.00231622 6.98411 3.78025e-05C6.72192 -0.00224062 6.46931 0.0985542 6.28071 0.280712L2.98771 3.57371L1.69471 2.28071C1.50611 2.09855 1.25351 1.99776 0.991311 2.00004C0.729114 2.00232 0.478302 2.10749 0.292894 2.29289C0.107485 2.4783 0.00231622 2.72911 3.78025e-05 2.99131C-0.00224062 3.25351 0.0985542 3.50611 0.280712 3.69471L2.28071 5.69471C2.46824 5.88218 2.72255 5.9875 2.98771 5.9875C3.25288 5.9875 3.50718 5.88218 3.69471 5.69471L7.69471 1.69471Z"
@@ -97460,16 +97487,16 @@ function Check({ className, alt = "Check" }) {
 }
 
 // src/components/Svg/Calendar.tsx
-var import_react50 = __toModule(require_react());
+var import_react51 = __toModule(require_react());
 var import_classnames17 = __toModule(require_classnames());
 function Calendar({ className, alt = "Calendar" }) {
-  return /* @__PURE__ */ import_react50.default.createElement("svg", {
+  return /* @__PURE__ */ import_react51.default.createElement("svg", {
     className: (0, import_classnames17.default)(className, "stroke-current", "Svg", "Svg__Calendar"),
     width: "100%",
     fill: "rgba(0,0,0,0)",
     viewBox: "0 0 20 20",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react50.default.createElement("title", null, alt), /* @__PURE__ */ import_react50.default.createElement("path", {
+  }, /* @__PURE__ */ import_react51.default.createElement("title", null, alt), /* @__PURE__ */ import_react51.default.createElement("path", {
     d: "M6 5V1V5ZM14 5V1V5ZM5 9H15H5ZM3 19H17C17.5304 19 18.0391 18.7893 18.4142 18.4142C18.7893 18.0391 19 17.5304 19 17V5C19 4.46957 18.7893 3.96086 18.4142 3.58579C18.0391 3.21071 17.5304 3 17 3H3C2.46957 3 1.96086 3.21071 1.58579 3.58579C1.21071 3.96086 1 4.46957 1 5V17C1 17.5304 1.21071 18.0391 1.58579 18.4142C1.96086 18.7893 2.46957 19 3 19Z",
     strokeWidth: "2",
     strokeLinecap: "round",
@@ -97478,7 +97505,7 @@ function Calendar({ className, alt = "Calendar" }) {
 }
 
 // src/modules/Transcript/CalendarTooltip/index.tsx
-var import_react51 = __toModule(require_react());
+var import_react52 = __toModule(require_react());
 function CalendarTooltipUI(props) {
   var _a, _b;
   const { event } = props;
@@ -97489,16 +97516,16 @@ function CalendarTooltipUI(props) {
     description: `${event.eventType} - ${((_a = event.primaryCompany) == null ? void 0 : _a.commonName) || "Aiera Event"}`,
     location: ((_b = event.webcastUrls) == null ? void 0 : _b[0]) || ""
   };
-  return /* @__PURE__ */ import_react51.default.createElement(Tooltip, {
+  return /* @__PURE__ */ import_react52.default.createElement(Tooltip, {
     yOffset: -8,
     xOffset: 0,
     position: "top-left",
     grow: "up-right",
     openOn: "click",
     modal: true,
-    content: ({ hideTooltip }) => /* @__PURE__ */ import_react51.default.createElement("div", {
+    content: ({ hideTooltip }) => /* @__PURE__ */ import_react52.default.createElement("div", {
       className: "shadow-md bg-white rounded-lg flex flex-col overflow-hidden"
-    }, /* @__PURE__ */ import_react51.default.createElement("button", {
+    }, /* @__PURE__ */ import_react52.default.createElement("button", {
       onClick: (e2) => {
         e2.stopPropagation();
         const url = generateGoogleCalendarUrl(calendarEventOptions);
@@ -97506,9 +97533,9 @@ function CalendarTooltipUI(props) {
         hideTooltip();
       },
       className: "h-9 px-3 hover:bg-blue-500 hover:text-white flex items-center"
-    }, /* @__PURE__ */ import_react51.default.createElement("p", {
+    }, /* @__PURE__ */ import_react52.default.createElement("p", {
       className: "text-sm"
-    }, "Google Calendar")), /* @__PURE__ */ import_react51.default.createElement("button", {
+    }, "Google Calendar")), /* @__PURE__ */ import_react52.default.createElement("button", {
       onClick: (e2) => {
         e2.stopPropagation();
         const url = generateOutlookCalendarUrl(calendarEventOptions);
@@ -97516,29 +97543,29 @@ function CalendarTooltipUI(props) {
         hideTooltip();
       },
       className: "h-9 px-3 hover:bg-blue-500 hover:text-white flex items-center"
-    }, /* @__PURE__ */ import_react51.default.createElement("p", {
+    }, /* @__PURE__ */ import_react52.default.createElement("p", {
       className: "text-sm"
-    }, "Outlook Calendar")), /* @__PURE__ */ import_react51.default.createElement("button", {
+    }, "Outlook Calendar")), /* @__PURE__ */ import_react52.default.createElement("button", {
       onClick: (e2) => {
         e2.stopPropagation();
         downloadCalendarEvent(calendarEventOptions);
         hideTooltip();
       },
       className: "h-9 px-3 hover:bg-blue-500 hover:text-white flex items-center"
-    }, /* @__PURE__ */ import_react51.default.createElement("p", {
+    }, /* @__PURE__ */ import_react52.default.createElement("p", {
       className: "text-sm"
     }, "Apple Calendar / Other")))
-  }, /* @__PURE__ */ import_react51.default.createElement("button", {
+  }, /* @__PURE__ */ import_react52.default.createElement("button", {
     className: "flex mt-4 items-center text-blue-600 dark:text-blue-100 text-left bg-blue-50 rounded-lg h-8 pr-3 pl-2.5 border-[1px] border-blue-100 cursor-pointer hover:bg-blue-100 dark:bg-bluegray-6 dark:hover:bg-bluegray-5 dark:border-bluegray-5"
-  }, /* @__PURE__ */ import_react51.default.createElement(Calendar, {
+  }, /* @__PURE__ */ import_react52.default.createElement(Calendar, {
     className: "w-3.5 mr-2"
-  }), /* @__PURE__ */ import_react51.default.createElement("div", {
+  }), /* @__PURE__ */ import_react52.default.createElement("div", {
     className: "text-sm leading-tight"
   }, "Add to your calendar")));
 }
 function CalendarTooltip(props) {
   const { event } = props;
-  return /* @__PURE__ */ import_react51.default.createElement(CalendarTooltipUI, {
+  return /* @__PURE__ */ import_react52.default.createElement(CalendarTooltipUI, {
     event
   });
 }
@@ -97550,39 +97577,39 @@ function EmptyMessageUI(props) {
     pillBgColor: "bg-gray-200 dark:bg-bluegray-5",
     pillTextColor: "text-gray-700 dark:text-bluegray-4",
     pillText: "no connection details",
-    message: /* @__PURE__ */ import_react52.default.createElement("div", {
+    message: /* @__PURE__ */ import_react53.default.createElement("div", {
       className: "text-base text-gray-500"
-    }, "This event will be transcribed if we receive", /* @__PURE__ */ import_react52.default.createElement("br", null), "connection details before the event start time."),
+    }, "This event will be transcribed if we receive", /* @__PURE__ */ import_react53.default.createElement("br", null), "connection details before the event start time."),
     showCalendarButton: true
   })).with(EventConnectionStatus.ConnectionExpected, () => ({
     pillBgColor: "bg-green-300",
     pillTextColor: "text-green-700",
     pillText: "connection expected",
-    message: /* @__PURE__ */ import_react52.default.createElement("div", {
+    message: /* @__PURE__ */ import_react53.default.createElement("div", {
       className: "text-base text-gray-500"
-    }, "The transcript will appear here", /* @__PURE__ */ import_react52.default.createElement("br", null), "after the event begins."),
+    }, "The transcript will appear here", /* @__PURE__ */ import_react53.default.createElement("br", null), "after the event begins."),
     showCalendarButton: true
   })).with(EventConnectionStatus.WaitingToConnect, () => ({
     pillBgColor: "bg-yellow-200",
     pillTextColor: "text-yellow-700",
     pillText: "waiting for connection",
-    message: /* @__PURE__ */ import_react52.default.createElement("div", {
+    message: /* @__PURE__ */ import_react53.default.createElement("div", {
       className: "text-base text-gray-500"
-    }, "We are attempting to connect,", /* @__PURE__ */ import_react52.default.createElement("br", null), " please wait."),
+    }, "We are attempting to connect,", /* @__PURE__ */ import_react53.default.createElement("br", null), " please wait."),
     showCalendarButton: true
   })).with(EventConnectionStatus.Connected, () => ({
     pillBgColor: "bg-yellow-300",
     pillTextColor: "text-yellow-900",
     pillText: "connected",
-    message: /* @__PURE__ */ import_react52.default.createElement("div", {
+    message: /* @__PURE__ */ import_react53.default.createElement("div", {
       className: "text-base text-gray-500"
-    }, "Transcription will start automatically", /* @__PURE__ */ import_react52.default.createElement("br", null), "when the conference speaker begins."),
+    }, "Transcription will start automatically", /* @__PURE__ */ import_react53.default.createElement("br", null), "when the conference speaker begins."),
     showCalendarButton: false
   })).with(EventConnectionStatus.Missed, () => ({
     pillBgColor: "bg-gray-200",
     pillTextColor: "text-gray-700",
     pillText: "missed",
-    message: /* @__PURE__ */ import_react52.default.createElement("div", {
+    message: /* @__PURE__ */ import_react53.default.createElement("div", {
       className: "text-base text-gray-500"
     }, (event == null ? void 0 : event.hasConnectionDetails) ? prettyLineBreak("Sorry, we were unable to connect to the live audio for this event.") : prettyLineBreak("Apologies, no connection details were found for this event")),
     showCalendarButton: false
@@ -97590,7 +97617,7 @@ function EmptyMessageUI(props) {
     pillBgColor: "bg-green-300",
     pillTextColor: "text-green-700",
     pillText: "Transcribing event",
-    message: /* @__PURE__ */ import_react52.default.createElement("div", {
+    message: /* @__PURE__ */ import_react53.default.createElement("div", {
       className: "text-base text-gray-500"
     }, "This message should not appear"),
     showCalendarButton: false
@@ -97598,36 +97625,36 @@ function EmptyMessageUI(props) {
     pillBgColor: "bg-green-300",
     pillTextColor: "text-green-700",
     pillText: "Event Transcribed",
-    message: /* @__PURE__ */ import_react52.default.createElement("div", {
+    message: /* @__PURE__ */ import_react53.default.createElement("div", {
       className: "text-base text-gray-500"
     }, "This message should not appear"),
     showCalendarButton: false
   })).exhaustive();
-  return /* @__PURE__ */ import_react52.default.createElement("div", {
+  return /* @__PURE__ */ import_react53.default.createElement("div", {
     className: "w-full px-6 h-full flex flex-col text-center items-center justify-center"
-  }, /* @__PURE__ */ import_react52.default.createElement("span", {
+  }, /* @__PURE__ */ import_react53.default.createElement("span", {
     className: "text-xl font-semibold text-gray-600 line-clamp-2 dark:text-bluegray-4"
-  }, prettyLineBreak(event == null ? void 0 : event.title)), /* @__PURE__ */ import_react52.default.createElement("div", {
+  }, prettyLineBreak(event == null ? void 0 : event.title)), /* @__PURE__ */ import_react53.default.createElement("div", {
     className: `overflow-hidden relative text-xxs ${pillTextColor} uppercase tracking-widest px-1.5 py-0.5 rounded-xl mt-2 mb-8`
-  }, /* @__PURE__ */ import_react52.default.createElement("span", {
+  }, /* @__PURE__ */ import_react53.default.createElement("span", {
     className: "z-10 relative"
-  }, pillText), /* @__PURE__ */ import_react52.default.createElement("span", {
+  }, pillText), /* @__PURE__ */ import_react53.default.createElement("span", {
     className: `animate-pulse ${pillBgColor} absolute top-0 bottom-0 left-0 right-0`
-  })), message, showCalendarButton && /* @__PURE__ */ import_react52.default.createElement(CalendarTooltip, {
+  })), message, showCalendarButton && /* @__PURE__ */ import_react53.default.createElement(CalendarTooltip, {
     event
-  }), (event == null ? void 0 : event.publishedTranscriptExpected) && /* @__PURE__ */ import_react52.default.createElement("div", {
+  }), (event == null ? void 0 : event.publishedTranscriptExpected) && /* @__PURE__ */ import_react53.default.createElement("div", {
     className: "flex mt-4 items-center justify-start text-left bg-green-50 rounded-2xl py-1.5 pr-2 pl-3 border-[1px] border-green-100"
-  }, /* @__PURE__ */ import_react52.default.createElement("div", {
+  }, /* @__PURE__ */ import_react53.default.createElement("div", {
     className: "text-sm leading-tight text-green-600"
-  }, "We expect to receive a", /* @__PURE__ */ import_react52.default.createElement("br", null), "published transcript for this event."), /* @__PURE__ */ import_react52.default.createElement("div", {
+  }, "We expect to receive a", /* @__PURE__ */ import_react53.default.createElement("br", null), "published transcript for this event."), /* @__PURE__ */ import_react53.default.createElement("div", {
     className: "text-white bg-green-400 h-6 w-6 rounded-2xl flex items-center justify-center ml-4"
-  }, /* @__PURE__ */ import_react52.default.createElement(Check, {
+  }, /* @__PURE__ */ import_react53.default.createElement(Check, {
     className: "w-2.5"
   }))));
 }
 function EmptyMessage(props) {
   const { event } = props;
-  return /* @__PURE__ */ import_react52.default.createElement(EmptyMessageUI, {
+  return /* @__PURE__ */ import_react53.default.createElement(EmptyMessageUI, {
     event
   });
 }
@@ -97639,11 +97666,11 @@ var import_react76 = __toModule(require_react());
 var import_ts_pattern4 = __toModule(require_lib());
 
 // src/components/ExpandButton/index.tsx
-var import_react53 = __toModule(require_react());
+var import_react54 = __toModule(require_react());
 var import_classnames18 = __toModule(require_classnames());
 function ExpandButtonUI(props) {
   const { className = "", onClick, expanded } = props;
-  return /* @__PURE__ */ import_react53.default.createElement("button", {
+  return /* @__PURE__ */ import_react54.default.createElement("button", {
     title: "expand",
     onClick,
     className: (0, import_classnames18.default)(`transition-all flex-shrink-0 h-5 w-5 rounded-xl flex items-start justify-center ${className}`, {
@@ -97654,7 +97681,7 @@ function ExpandButtonUI(props) {
       "active:bg-blue-800": expanded,
       "active:bg-gray-300 dark:active:bg-bluegray-7": !expanded
     })
-  }, /* @__PURE__ */ import_react53.default.createElement(Chevron, {
+  }, /* @__PURE__ */ import_react54.default.createElement(Chevron, {
     className: (0, import_classnames18.default)("flex-shrink-0 w-2 transition-all", {
       "mt-[7px] rotate-180 fill-current text-white": expanded,
       "mt-[8px] opacity-30 dark:opacity-100 dark:fill-current dark:text-white": !expanded
@@ -97663,7 +97690,7 @@ function ExpandButtonUI(props) {
 }
 function ExpandButton(props) {
   const { className, expanded, onClick } = props;
-  return /* @__PURE__ */ import_react53.default.createElement(ExpandButtonUI, {
+  return /* @__PURE__ */ import_react54.default.createElement(ExpandButtonUI, {
     className,
     expanded,
     onClick
@@ -97671,7 +97698,7 @@ function ExpandButton(props) {
 }
 
 // src/components/Input/index.tsx
-var import_react54 = __toModule(require_react());
+var import_react55 = __toModule(require_react());
 var import_classnames19 = __toModule(require_classnames());
 function InputUI(props) {
   const {
@@ -97691,15 +97718,15 @@ function InputUI(props) {
     type,
     value
   } = props;
-  return /* @__PURE__ */ import_react54.default.createElement("div", {
+  return /* @__PURE__ */ import_react55.default.createElement("div", {
     className: `group h-8 items-center w-full relative dark:text-white ${className} input__${name}`
-  }, error && /* @__PURE__ */ import_react54.default.createElement("div", {
+  }, error && /* @__PURE__ */ import_react55.default.createElement("div", {
     className: "absolute bottom-8 right-0 text-red-600 text-sm z-10"
-  }, error), import_react54.default.isValidElement(icon) && /* @__PURE__ */ import_react54.default.createElement("div", {
+  }, error), import_react55.default.isValidElement(icon) && /* @__PURE__ */ import_react55.default.createElement("div", {
     className: "absolute pointer-events-none h-8 w-8 justify-center items-center flex"
-  }, import_react54.default.cloneElement(icon, {
+  }, import_react55.default.cloneElement(icon, {
     className: `group-focus-within:stroke-current group-focus-within:text-${error ? "red" : "blue"}-600 z-1 relative w-4`
-  })), /* @__PURE__ */ import_react54.default.createElement("input", {
+  })), /* @__PURE__ */ import_react55.default.createElement("input", {
     autoFocus,
     className: (0, import_classnames19.default)("w-full h-full text-sm border border-gray-200 rounded-lg focus:border-1 focus:outline-none dark:bg-bluegray-6 dark:border-bluegray-5", {
       "pl-7": !!icon,
@@ -97721,10 +97748,10 @@ function InputUI(props) {
     ref: inputRef,
     value,
     type
-  }), clearable && value && /* @__PURE__ */ import_react54.default.createElement("div", {
+  }), clearable && value && /* @__PURE__ */ import_react55.default.createElement("div", {
     className: "h-full absolute flex-col items-center justify-center top-0 right-2 w-3 text-gray-300 cursor-pointer hidden group-hover:flex hover:text-gray-500 active:text-gray-700",
     onClick: clear
-  }, /* @__PURE__ */ import_react54.default.createElement(Close, null)));
+  }, /* @__PURE__ */ import_react55.default.createElement(Close, null)));
 }
 function Input(props) {
   const {
@@ -97743,10 +97770,10 @@ function Input(props) {
     type = "text",
     value
   } = props;
-  return /* @__PURE__ */ import_react54.default.createElement(InputUI, {
+  return /* @__PURE__ */ import_react55.default.createElement(InputUI, {
     autoFocus,
     className,
-    clear: (0, import_react54.useCallback)((event) => onChange == null ? void 0 : onChange(event, { name, value: "" }), [onChange]),
+    clear: (0, import_react55.useCallback)((event) => onChange == null ? void 0 : onChange(event, { name, value: "" }), [onChange]),
     clearable,
     error,
     icon,
@@ -97754,7 +97781,7 @@ function Input(props) {
     inputRef,
     name,
     onBlur,
-    onChange: (0, import_react54.useCallback)((event) => {
+    onChange: (0, import_react55.useCallback)((event) => {
       var _a;
       return onChange == null ? void 0 : onChange(event, { name, value: (_a = event == null ? void 0 : event.currentTarget) == null ? void 0 : _a.value });
     }, [onChange]),
@@ -97769,12 +97796,12 @@ function Input(props) {
 var import_react59 = __toModule(require_react());
 
 // src/components/Toggle/index.tsx
-var import_react55 = __toModule(require_react());
+var import_react56 = __toModule(require_react());
 var import_classnames20 = __toModule(require_classnames());
 function ToggleUI(props) {
   const { on, onChange, darkMode = false } = props;
-  return /* @__PURE__ */ import_react55.default.createElement(Tooltip, {
-    content: /* @__PURE__ */ import_react55.default.createElement("div", {
+  return /* @__PURE__ */ import_react56.default.createElement(Tooltip, {
+    content: /* @__PURE__ */ import_react56.default.createElement("div", {
       className: "bg-black bg-opacity-80 text-white leading-none uppercase tracking-widest px-1.5 rounded-md text-xxs font-semibold h-5 flex justify-center items-center"
     }, on ? "On" : "Off"),
     grow: "down-left",
@@ -97783,7 +97810,7 @@ function ToggleUI(props) {
     className: "h-5",
     yOffset: 0,
     xOffset: 6
-  }, /* @__PURE__ */ import_react55.default.createElement("input", {
+  }, /* @__PURE__ */ import_react56.default.createElement("input", {
     type: "checkbox",
     checked: on,
     onChange: (e2) => onChange(e2, { value: !on }),
@@ -97792,13 +97819,13 @@ function ToggleUI(props) {
 }
 function Toggle(props) {
   const { on = false, onChange, darkMode = false } = props;
-  const [darkModeState, setDarkModeState] = (0, import_react55.useState)(darkMode);
-  (0, import_react55.useEffect)(() => {
+  const [darkModeState, setDarkModeState] = (0, import_react56.useState)(darkMode);
+  (0, import_react56.useEffect)(() => {
     if (darkMode !== void 0) {
       setDarkModeState(darkMode);
     }
   }, [darkMode]);
-  return /* @__PURE__ */ import_react55.default.createElement(ToggleUI, {
+  return /* @__PURE__ */ import_react56.default.createElement(ToggleUI, {
     on,
     onChange,
     darkMode: darkModeState
@@ -97806,21 +97833,21 @@ function Toggle(props) {
 }
 
 // src/components/Svg/Gear.tsx
-var import_react56 = __toModule(require_react());
+var import_react57 = __toModule(require_react());
 var import_classnames21 = __toModule(require_classnames());
 function Gear({ className, alt = "Gear" }) {
-  return /* @__PURE__ */ import_react56.default.createElement("svg", {
+  return /* @__PURE__ */ import_react57.default.createElement("svg", {
     className: (0, import_classnames21.default)(className, "stroke-current", "Svg", "Svg__gear"),
     width: "100%",
     fill: "none",
     viewBox: "0 0 24 24",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react56.default.createElement("title", null, alt), /* @__PURE__ */ import_react56.default.createElement("path", {
+  }, /* @__PURE__ */ import_react57.default.createElement("title", null, alt), /* @__PURE__ */ import_react57.default.createElement("path", {
     d: "M10.325 4.317C10.751 2.561 13.249 2.561 13.675 4.317C13.7389 4.5808 13.8642 4.82578 14.0407 5.032C14.2172 5.23822 14.4399 5.39985 14.6907 5.50375C14.9414 5.60764 15.2132 5.65085 15.4838 5.62987C15.7544 5.60889 16.0162 5.5243 16.248 5.383C17.791 4.443 19.558 6.209 18.618 7.753C18.4769 7.98466 18.3924 8.24634 18.3715 8.51677C18.3506 8.78721 18.3938 9.05877 18.4975 9.30938C18.6013 9.55999 18.7627 9.78258 18.9687 9.95905C19.1747 10.1355 19.4194 10.2609 19.683 10.325C21.439 10.751 21.439 13.249 19.683 13.675C19.4192 13.7389 19.1742 13.8642 18.968 14.0407C18.7618 14.2172 18.6001 14.4399 18.4963 14.6907C18.3924 14.9414 18.3491 15.2132 18.3701 15.4838C18.3911 15.7544 18.4757 16.0162 18.617 16.248C19.557 17.791 17.791 19.558 16.247 18.618C16.0153 18.4769 15.7537 18.3924 15.4832 18.3715C15.2128 18.3506 14.9412 18.3938 14.6906 18.4975C14.44 18.6013 14.2174 18.7627 14.0409 18.9687C13.8645 19.1747 13.7391 19.4194 13.675 19.683C13.249 21.439 10.751 21.439 10.325 19.683C10.2611 19.4192 10.1358 19.1742 9.95929 18.968C9.7828 18.7618 9.56011 18.6001 9.30935 18.4963C9.05859 18.3924 8.78683 18.3491 8.51621 18.3701C8.24559 18.3911 7.98375 18.4757 7.752 18.617C6.209 19.557 4.442 17.791 5.382 16.247C5.5231 16.0153 5.60755 15.7537 5.62848 15.4832C5.64942 15.2128 5.60624 14.9412 5.50247 14.6906C5.3987 14.44 5.23726 14.2174 5.03127 14.0409C4.82529 13.8645 4.58056 13.7391 4.317 13.675C2.561 13.249 2.561 10.751 4.317 10.325C4.5808 10.2611 4.82578 10.1358 5.032 9.95929C5.23822 9.7828 5.39985 9.56011 5.50375 9.30935C5.60764 9.05859 5.65085 8.78683 5.62987 8.51621C5.60889 8.24559 5.5243 7.98375 5.383 7.752C4.443 6.209 6.209 4.442 7.753 5.382C8.749 5.99 10.049 5.452 10.325 4.317Z",
     strokeWidth: "2",
     strokeLinecap: "round",
     strokeLinejoin: "round"
-  }), /* @__PURE__ */ import_react56.default.createElement("path", {
+  }), /* @__PURE__ */ import_react57.default.createElement("path", {
     d: "M15 12C15 12.7956 14.6839 13.5587 14.1213 14.1213C13.5587 14.6839 12.7956 15 12 15C11.2044 15 10.4413 14.6839 9.87868 14.1213C9.31607 13.5587 9 12.7956 9 12C9 11.2044 9.31607 10.4413 9.87868 9.87868C10.4413 9.31607 11.2044 9 12 9C12.7956 9 13.5587 9.31607 14.1213 9.87868C14.6839 10.4413 15 11.2044 15 12V12Z",
     strokeWidth: "2",
     strokeLinecap: "round",
@@ -97829,35 +97856,22 @@ function Gear({ className, alt = "Gear" }) {
 }
 
 // src/components/Svg/WindowPopout.tsx
-var import_react57 = __toModule(require_react());
+var import_react58 = __toModule(require_react());
 var import_classnames22 = __toModule(require_classnames());
 function WindowPopout({ className, alt = "Window Popout" }) {
-  return /* @__PURE__ */ import_react57.default.createElement("svg", {
+  return /* @__PURE__ */ import_react58.default.createElement("svg", {
     className: (0, import_classnames22.default)(className, "fill-current", "Svg", "Svg__popOut"),
     width: "20",
     height: "20",
     viewBox: "0 0 20 20",
     fill: "black",
     xmlns: "http://www.w3.org/2000/svg"
-  }, /* @__PURE__ */ import_react57.default.createElement("title", null, alt), /* @__PURE__ */ import_react57.default.createElement("path", {
+  }, /* @__PURE__ */ import_react58.default.createElement("title", null, alt), /* @__PURE__ */ import_react58.default.createElement("path", {
     d: "M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"
-  }), /* @__PURE__ */ import_react57.default.createElement("path", {
+  }), /* @__PURE__ */ import_react58.default.createElement("path", {
     d: "M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"
   }));
 }
-
-// src/lib/auth/index.tsx
-var import_react58 = __toModule(require_react());
-var Context7 = (0, import_react58.createContext)({});
-var AuthProvider = ({ children, logout }) => {
-  const authContext = (0, import_react58.useMemo)(() => ({ logout }), [logout]);
-  return /* @__PURE__ */ import_react58.default.createElement(Context7.Provider, {
-    value: authContext
-  }, children);
-};
-var useAuthContext = () => {
-  return (0, import_react58.useContext)(Context7);
-};
 
 // src/components/SettingsButton/index.tsx
 function TooltipContent(props) {
@@ -102297,15 +102311,34 @@ var useChatSession = ({
 };
 
 // src/modules/AieraChat/services/ably.ts
-var CHANNEL_PREFIX = "user-chat";
+function parseAblyUserId(clientId) {
+  var _a;
+  return (_a = /^aiera-ably-client-(\d+)$/.exec(clientId != null ? clientId : "")) == null ? void 0 : _a[1];
+}
+function buildChatChannelName(userId, sessionId, suffix) {
+  const channelName = `user:${userId}:chat:${sessionId}`;
+  return suffix ? `${channelName}:${suffix}` : channelName;
+}
 var globalAblyState = {
   client: void 0,
+  generation: 0,
   userId: void 0,
   tokenCache: void 0,
   tokenPromise: void 0,
   hookInstances: 0,
   subscribedChannels: /* @__PURE__ */ new Set()
 };
+function closeAblyClient() {
+  const { client } = globalAblyState;
+  globalAblyState.client = void 0;
+  globalAblyState.generation += 1;
+  globalAblyState.userId = void 0;
+  globalAblyState.tokenCache = void 0;
+  globalAblyState.tokenPromise = void 0;
+  globalAblyState.subscribedChannels.clear();
+  client == null ? void 0 : client.close();
+}
+onAccountChange(closeAblyClient);
 function normalizeCitation2(rawCitation) {
   const source = rawCitation.source;
   const sourceParent = source.parent;
@@ -102363,6 +102396,7 @@ var useAbly2 = () => {
     log(`Creating new token request${sessionUserId ? ` for user: ${sessionUserId}` : " without userId"}`);
     const requestId = Date.now();
     log(`Token request ID: ${requestId}`);
+    const { generation } = globalAblyState;
     globalAblyState.tokenPromise = (() => __async(void 0, null, function* () {
       var _a, _b;
       try {
@@ -102384,12 +102418,14 @@ var useAbly2 = () => {
           timestamp: Number(tokenData.timestamp),
           ttl: tokenData.ttl
         };
-        const expiresAt = now + Number(tokenData.ttl) * 1e3 - 6e4;
-        globalAblyState.tokenCache = {
-          clientId: tokenData.clientId,
-          expiresAt
-        };
-        globalAblyState.userId = currentUserId;
+        const expiresAt = now + Number(tokenData.ttl) - 6e4;
+        if (globalAblyState.generation === generation) {
+          globalAblyState.tokenCache = {
+            clientId: tokenData.clientId,
+            expiresAt
+          };
+          globalAblyState.userId = currentUserId;
+        }
         log(`Token request ${requestId} completed - metadata cached, expires in ${Math.floor((expiresAt - now) / 1e3)}s`);
         return {
           clientId: tokenData.clientId,
@@ -102401,7 +102437,9 @@ var useAbly2 = () => {
         setError(errorMessage);
         throw new Error(errorMessage);
       } finally {
-        globalAblyState.tokenPromise = void 0;
+        if (globalAblyState.generation === generation) {
+          globalAblyState.tokenPromise = void 0;
+        }
       }
     }))();
     return globalAblyState.tokenPromise;
@@ -102429,10 +102467,7 @@ var useAbly2 = () => {
         const previousUser = globalAblyState.userId || "anonymous";
         const newUser = currentUserId || "anonymous";
         log(`Closing existing client (switching from ${previousUser} to ${newUser})`);
-        globalAblyState.client.close();
-        globalAblyState.client = void 0;
-        globalAblyState.tokenPromise = void 0;
-        globalAblyState.subscribedChannels.clear();
+        closeAblyClient();
       }
       log(`Creating new Ably client${currentUserId ? ` for user: ${currentUserId}` : " without user ID"}`);
       const client = new import_ably.Realtime({
@@ -102473,6 +102508,17 @@ var useAbly2 = () => {
       return null;
     }
   }), [getAblyToken]);
+  const getChatChannelName = (0, import_react96.useCallback)((sessionId, suffix) => {
+    var _a;
+    const userId = parseAblyUserId((_a = globalAblyState.client) == null ? void 0 : _a.auth.clientId);
+    if (!userId) {
+      const errorMessage = "Cannot subscribe to chat channels: missing or unexpected Ably clientId";
+      log(errorMessage, "error");
+      setError(errorMessage);
+      return void 0;
+    }
+    return buildChatChannelName(userId, sessionId, suffix);
+  }, []);
   const subscribeToChannel = (0, import_react96.useCallback)((channelName) => {
     if (!globalAblyState.client) {
       log(`Cannot subscribe to channel ${channelName}: Ably client not initialized`, "warn");
@@ -102620,6 +102666,7 @@ var useAbly2 = () => {
     citations,
     createAblyRealtimeClient,
     error,
+    getChatChannelName,
     partials,
     reset,
     sources,
@@ -105601,6 +105648,7 @@ function Messages({
   });
   const {
     citations,
+    getChatChannelName,
     partials,
     reset,
     sources: ablySources,
@@ -105647,10 +105695,10 @@ function Messages({
     }
   };
   (0, import_react116.useEffect)(() => {
-    const channelName = `${CHANNEL_PREFIX}:${chatId}`;
+    const channelName = chatId !== "new" ? getChatChannelName(chatId) : void 0;
     let currentChannel;
     const handleChannelSwitch = () => __async(this, null, function* () {
-      if (chatId !== "new" && (!subscribedChannel.current || subscribedChannel.current.name !== channelName)) {
+      if (channelName && (!subscribedChannel.current || subscribedChannel.current.name !== channelName)) {
         const oldChannel = subscribedChannel.current;
         subscribedChannel.current = null;
         if (oldChannel) {
@@ -105669,7 +105717,7 @@ function Messages({
           log(`Failed to subscribe to Ably channel ${channelName}: ${String(e2)}`, "error");
         }
       }
-      if (chatId === "new" && subscribedChannel.current) {
+      if (!channelName && subscribedChannel.current) {
         const channelToUnsubscribe = subscribedChannel.current.name;
         subscribedChannel.current = null;
         yield unsubscribeFromChannel(channelToUnsubscribe);
@@ -105688,7 +105736,7 @@ function Messages({
         void unsubscribeFromChannel(channelName2);
       }
     };
-  }, [chatId, subscribeToChannel, unsubscribeFromChannel]);
+  }, [chatId, getChatChannelName, subscribeToChannel, unsubscribeFromChannel]);
   (0, import_react116.useEffect)(() => {
     if ([ChatSessionStatus.FindingSources, ChatSessionStatus.GeneratingResponse].includes(chatStatus) && thinkingState.length > 0 && (!partials || partials.length === 0)) {
       setMessages((currentMessages) => {
@@ -106850,17 +106898,19 @@ function AieraChat() {
     sources
   } = useChatStore();
   const config = useConfig();
-  const { createAblyRealtimeClient, subscribeToChannel, unsubscribeFromChannel } = useAbly2();
+  const { createAblyRealtimeClient, getChatChannelName, subscribeToChannel, unsubscribeFromChannel } = useAbly2();
   const [clientReady, setClientReady] = (0, import_react134.useState)(false);
   const initializingRef = (0, import_react134.useRef)(false);
   const clientRef = (0, import_react134.useRef)(null);
   const subscribedTitleChannel = (0, import_react134.useRef)(null);
+  const [accountVersion, setAccountVersion] = (0, import_react134.useState)(0);
+  (0, import_react134.useEffect)(() => onAccountChange(() => setAccountVersion((version) => version + 1)), []);
   (0, import_react134.useEffect)(() => {
     if (initializingRef.current || clientRef.current) {
       return;
     }
     initializingRef.current = true;
-    setTimeout(() => {
+    const initTimeout = setTimeout(() => {
       var _a2;
       return void createAblyRealtimeClient((_a2 = config.tracking) == null ? void 0 : _a2.userId).then((client) => {
         if (client) {
@@ -106884,11 +106934,12 @@ function AieraChat() {
       });
     }, 100);
     return () => {
+      clearTimeout(initTimeout);
       clientRef.current = null;
       setClientReady(false);
       initializingRef.current = false;
     };
-  }, [(_a = config.tracking) == null ? void 0 : _a.userId, createAblyRealtimeClient, setClientReady]);
+  }, [accountVersion, (_a = config.tracking) == null ? void 0 : _a.userId, createAblyRealtimeClient, setClientReady]);
   const {
     clearSources,
     createSession,
@@ -106939,7 +106990,7 @@ function AieraChat() {
   (0, import_react134.useEffect)(() => {
     let currentChannel;
     const handleTitleChannelSwitch = () => __async(this, null, function* () {
-      const titleChannelName = chatId !== "new" ? `${CHANNEL_PREFIX}:${chatId}:title` : "";
+      const titleChannelName = clientReady && chatId !== "new" ? getChatChannelName(chatId, "title") : void 0;
       if (titleChannelName && (!subscribedTitleChannel.current || subscribedTitleChannel.current.name !== titleChannelName)) {
         const oldChannel = subscribedTitleChannel.current;
         subscribedTitleChannel.current = null;
@@ -106993,7 +107044,15 @@ function AieraChat() {
         void unsubscribeFromChannel(channelName);
       }
     };
-  }, [chatId, onSetTitle, subscribeToChannel, unsubscribeFromChannel, updateSessionTitleLocally]);
+  }, [
+    chatId,
+    clientReady,
+    getChatChannelName,
+    onSetTitle,
+    subscribeToChannel,
+    unsubscribeFromChannel,
+    updateSessionTitleLocally
+  ]);
   const [animateTranscriptExit, setAnimateTranscriptExit] = (0, import_react134.useState)(false);
   const onOpenMenu = (0, import_react134.useCallback)(() => {
     setShowMenu(true);
@@ -107272,6 +107331,7 @@ var Auth = ({
   children,
   config = defaultTokenAuthConfig
 }) => {
+  var _a;
   const initialAuthform = { email: "", password: "" };
   const { state, mergeState, handlers } = useChangeHandlers(initialAuthform);
   const [loginState, setLoginState] = (0, import_react136.useState)("none");
@@ -107294,6 +107354,12 @@ var Auth = ({
       bus.emit("authenticated", null, "out");
     }
   }, [userQuery.status]);
+  const accountId = userQuery.status === "success" ? (_a = userQuery.data.currentUser) == null ? void 0 : _a.id : void 0;
+  (0, import_react136.useEffect)(() => {
+    if (accountId) {
+      setCurrentAccount(accountId);
+    }
+  }, [accountId]);
   const [__, loginMutation] = useMutation(lib_default`
         mutation Login($email: String!, $password: String!) {
             login(email: $email, password: $password) {
@@ -107306,8 +107372,8 @@ var Auth = ({
     event.preventDefault();
     setLoginState("loading");
     return loginMutation(state).then((resp) => __async(void 0, null, function* () {
-      var _a;
-      if ((_a = resp.data) == null ? void 0 : _a.login) {
+      var _a2;
+      if ((_a2 = resp.data) == null ? void 0 : _a2.login) {
         yield config.writeAuth(resp.data.login);
         userQuery.refetch({ requestPolicy: "cache-and-network" });
         setLoginState("none");
@@ -107320,6 +107386,7 @@ var Auth = ({
   }), [loginMutation, config, userQuery.refetch, state, setLoginState]);
   const logout = (0, import_react136.useCallback)(() => __async(void 0, null, function* () {
     yield config.clearAuth();
+    setCurrentAccount(void 0);
     mergeState(initialAuthform);
     reset();
   }), [config, mergeState, reset]);
@@ -107349,11 +107416,11 @@ var Auth = ({
     setParentOrigin
   ]);
   const loginWithApiKey = (0, import_react136.useCallback)((apiKey) => __async(void 0, null, function* () {
-    var _a, _b;
+    var _a2, _b;
     yield logout();
     setLoginState("loading");
     const result = yield loginWithPublicApiMutation({ apiKey, origin: parentOrigin });
-    if ((_a = result == null ? void 0 : result.data) == null ? void 0 : _a.loginWithPublicApiKey) {
+    if ((_a2 = result == null ? void 0 : result.data) == null ? void 0 : _a2.loginWithPublicApiKey) {
       yield config.writeAuth(result.data.loginWithPublicApiKey);
       userQuery.refetch({ requestPolicy: "cache-and-network" });
       setLoginState("none");
