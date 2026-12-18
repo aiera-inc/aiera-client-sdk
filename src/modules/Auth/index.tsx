@@ -15,7 +15,7 @@ import { Input } from '@aiera/client-sdk/components/Input';
 import { Button } from '@aiera/client-sdk/components/Button';
 import { Logo } from '@aiera/client-sdk/components/Svg/Logo';
 import { useClient } from '@aiera/client-sdk/api/client';
-import { AuthProvider } from '@aiera/client-sdk/lib/auth';
+import { AuthProvider, setCurrentAccount } from '@aiera/client-sdk/lib/auth';
 import { useChangeHandlers, ChangeHandler } from '@aiera/client-sdk/lib/hooks/useChangeHandlers';
 import { Message, MessageBusEvents, useMessageBus } from '@aiera/client-sdk/lib/msg';
 import { AuthTokens, TokenAuthConfig, defaultTokenAuthConfig } from '@aiera/client-sdk/api/auth';
@@ -255,6 +255,14 @@ export const Auth = ({
         }
     }, [userQuery.status]);
 
+    // The account can change without a logout, e.g. logging in again after the session expired
+    const accountId = userQuery.status === 'success' ? userQuery.data.currentUser?.id : undefined;
+    useEffect(() => {
+        if (accountId) {
+            setCurrentAccount(accountId);
+        }
+    }, [accountId]);
+
     const [__, loginMutation] = useMutation<LoginMutation, LoginMutationVariables>(gql`
         mutation Login($email: String!, $password: String!) {
             login(email: $email, password: $password) {
@@ -286,6 +294,7 @@ export const Auth = ({
 
     const logout = useCallback(async () => {
         await config.clearAuth();
+        setCurrentAccount(undefined);
         mergeState(initialAuthform);
         reset();
     }, [config, mergeState, reset]);

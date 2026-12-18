@@ -13,14 +13,15 @@ jest.mock('ably');
 jest.mock('ably/react');
 
 const mockCreateAblyRealtimeClient = jest.fn();
+const mockGetChatChannelName = jest.fn();
 const mockSubscribeToChannel = jest.fn();
 const mockUnsubscribeFromChannel = jest.fn();
 const mockUseChatSessions = jest.fn();
 
 jest.mock('./services/ably', () => ({
-    CHANNEL_PREFIX: 'chat',
     useAbly: () => ({
         createAblyRealtimeClient: mockCreateAblyRealtimeClient,
+        getChatChannelName: mockGetChatChannelName,
         subscribeToChannel: mockSubscribeToChannel,
         unsubscribeFromChannel: mockUnsubscribeFromChannel,
     }),
@@ -234,6 +235,9 @@ describe('AieraChat', () => {
 
         // Default mock implementations
         mockCreateAblyRealtimeClient.mockResolvedValue(mockAblyClient);
+        mockGetChatChannelName.mockImplementation(
+            (sessionId: string, suffix: string) => `user:42:chat:${sessionId}:${suffix}`
+        );
         mockSubscribeToChannel.mockImplementation((channelName: string) => ({
             ...mockChannel,
             name: channelName,
@@ -382,7 +386,7 @@ describe('AieraChat', () => {
 
         await renderAieraChat();
 
-        expect(mockSubscribeToChannel).toHaveBeenCalledWith('chat:existing-session:title');
+        expect(mockSubscribeToChannel).toHaveBeenCalledWith('user:42:chat:existing-session:title');
         expect(mockChannel.attach).toHaveBeenCalled();
     });
 
@@ -590,12 +594,12 @@ describe('AieraChat', () => {
 
         // Wait for subscription to happen
         await waitFor(() => {
-            expect(mockSubscribeToChannel).toHaveBeenCalledWith('chat:existing-session:title');
+            expect(mockSubscribeToChannel).toHaveBeenCalledWith('user:42:chat:existing-session:title');
         });
 
         result.unmount();
 
-        expect(mockUnsubscribeFromChannel).toHaveBeenCalledWith('chat:existing-session:title');
+        expect(mockUnsubscribeFromChannel).toHaveBeenCalledWith('user:42:chat:existing-session:title');
     });
 
     test('handles clearing sources for existing session', async () => {

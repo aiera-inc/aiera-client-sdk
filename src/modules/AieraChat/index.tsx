@@ -1,4 +1,5 @@
 import { LoadingSpinner } from '@aiera/client-sdk/components/LoadingSpinner';
+import { onAccountChange } from '@aiera/client-sdk/lib/auth';
 import { useConfig } from '@aiera/client-sdk/lib/config';
 import { log } from '@aiera/client-sdk/lib/utils';
 import * as Ably from 'ably';
@@ -12,7 +13,7 @@ import { Messages } from './components/Messages';
 import { ConfirmDialog } from './modals/ConfirmDialog';
 import { Menu } from './panels/Menu';
 import { Sources } from './panels/Sources';
-import { CHANNEL_PREFIX, useAbly } from './services/ably';
+import { useAbly } from './services/ably';
 import { useChatSessions } from './services/chats';
 import { useChatStore } from './store';
 
@@ -36,11 +37,15 @@ export function AieraChat(): ReactElement {
     const config = useConfig();
 
     // Set up Ably realtime client
-    const { createAblyRealtimeClient, subscribeToChannel, unsubscribeFromChannel } = useAbly();
+    const { createAblyRealtimeClient, getChatChannelName, subscribeToChannel, unsubscribeFromChannel } = useAbly();
     const [clientReady, setClientReady] = useState(false);
     const initializingRef = useRef(false);
     const clientRef = useRef<Ably.Realtime | null>(null);
     const subscribedTitleChannel = useRef<RealtimeChannel | null>(null);
+
+    // The Ably client is closed when the account changes, so connect again if we're still mounted
+    const [accountVersion, setAccountVersion] = useState(0);
+    useEffect(() => onAccountChange(() => setAccountVersion((version) => version + 1)), []);
 
     // Initialize Ably client once we've determined the user ID (or confirmed there isn't one)
     useEffect(() => {
@@ -53,7 +58,7 @@ export function AieraChat(): ReactElement {
         initializingRef.current = true;
 
         // Wait a tick before calling the mutation to let the state update finish (avoids race condition)
-        setTimeout(
+        const initTimeout = setTimeout(
             () =>
                 void createAblyRealtimeClient(config.tracking?.userId)
                     .then((client) => {
@@ -87,11 +92,12 @@ export function AieraChat(): ReactElement {
 
         // Clean up on unmount
         return () => {
+            clearTimeout(initTimeout);
             clientRef.current = null;
             setClientReady(false);
             initializingRef.current = false;
         };
-    }, [config.tracking?.userId, createAblyRealtimeClient, setClientReady]);
+    }, [accountVersion, config.tracking?.userId, createAblyRealtimeClient, setClientReady]);
 
     const {
         clearSources,
@@ -169,11 +175,12 @@ export function AieraChat(): ReactElement {
     );
 
     // Subscribe to title updates channel
+    // The channel name needs the user ID from the Ably token, so wait for the client to connect
     useEffect(() => {
         let currentChannel: RealtimeChannel | null;
 
         const handleTitleChannelSwitch = async () => {
-            const titleChannelName = chatId !== 'new' ? `${CHANNEL_PREFIX}:${chatId}:title` : '';
+            const titleChannelName = clientReady && chatId !== 'new' ? getChatChannelName(chatId, 'title') : undefined;
             // If we're switching to a chat with a title channel
             if (
                 titleChannelName &&
@@ -258,7 +265,15 @@ export function AieraChat(): ReactElement {
                 void unsubscribeFromChannel(channelName);
             }
         };
-    }, [chatId, onSetTitle, subscribeToChannel, unsubscribeFromChannel, updateSessionTitleLocally]);
+    }, [
+        chatId,
+        clientReady,
+        getChatChannelName,
+        onSetTitle,
+        subscribeToChannel,
+        unsubscribeFromChannel,
+        updateSessionTitleLocally,
+    ]);
 
     const [animateTranscriptExit, setAnimateTranscriptExit] = useState(false);
 

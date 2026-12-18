@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
 import React, { ReactNode } from 'react';
-import { AuthProvider, useAuthContext } from '.';
+import { AuthProvider, onAccountChange, setCurrentAccount, useAuthContext } from '.';
 
 interface ComponentProps {
     children: ReactNode;
@@ -20,5 +20,26 @@ describe('realtime', () => {
         };
         const { result } = renderHook(() => useAuthContext(), { wrapper: Wrapper });
         expect(result.current.logout).toBe(logout);
+    });
+});
+
+describe('account changes', () => {
+    test('notifies on a different account and on every logout, until the listener is removed', () => {
+        const listener = jest.fn();
+        const removeListener = onAccountChange(listener);
+
+        setCurrentAccount('a');
+        expect(listener).toHaveBeenCalledTimes(1);
+        setCurrentAccount('a');
+        expect(listener).toHaveBeenCalledTimes(1);
+        setCurrentAccount('b');
+        expect(listener).toHaveBeenCalledTimes(2);
+        setCurrentAccount(undefined);
+        setCurrentAccount(undefined);
+        expect(listener).toHaveBeenCalledTimes(4);
+
+        removeListener();
+        setCurrentAccount('a');
+        expect(listener).toHaveBeenCalledTimes(4);
     });
 });
