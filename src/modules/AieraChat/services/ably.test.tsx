@@ -12,6 +12,7 @@ import { ChatSessionStatus } from '@aiera/client-sdk/types';
 import { setCurrentAccount, useAuthContext } from '@aiera/client-sdk/lib/auth';
 import type { Config } from '@aiera/client-sdk/lib/config';
 import { useMessageBus } from '@aiera/client-sdk/lib/msg';
+import * as utils from '@aiera/client-sdk/lib/utils';
 import type { Realtime } from '@aiera/client-sdk/lib/realtime';
 import { Auth } from '@aiera/client-sdk/modules/Auth';
 import { AieraChat } from '..';
@@ -154,6 +155,9 @@ async function waitForRealtime(): Promise<MockRealtime> {
 const requestedChannels = (realtime: MockRealtime) =>
     Array.from(new Set((realtime.channels.get.mock.calls as string[][]).map(([name]) => name))).sort();
 
+// Assert on the module's log() calls, not on console: log() is silent when the shell points at the production API
+const spyOnLog = () => jest.spyOn(utils, 'log').mockImplementation(() => undefined);
+
 describe('parseAblyUserId', () => {
     test('returns the user ID from a valid clientId', () => {
         expect(parseAblyUserId('aiera-ably-client-42')).toBe('42');
@@ -194,6 +198,10 @@ describe('chat channel subscriptions', () => {
         useChatStore.setState({ chatId: '7', chatStatus: ChatSessionStatus.Active });
     });
 
+    afterEach(() => {
+        jest.restoreAllMocks(); // Restores the log() spy even when an assertion fails
+    });
+
     test('waits for the first token, then attaches to the per-user channels', async () => {
         let resolveToken: (response: unknown) => void = () => undefined;
         const pendingToken = new Promise((resolve) => (resolveToken = resolve));
@@ -229,28 +237,28 @@ describe('chat channel subscriptions', () => {
     });
 
     test('logs an error and never subscribes when the clientId is unexpected', async () => {
-        const consoleError = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+        const logSpy = spyOnLog();
         renderChat('malformed', () => fromPromise(Promise.resolve(tokenResponse('aiera-ably-client-undefined'))));
 
         const realtime = await waitForRealtime();
         await waitFor(() => expect(screen.getByTestId('header')).toBeInTheDocument());
 
-        expect(consoleError).toHaveBeenCalledWith(
-            'Cannot subscribe to chat channels: missing or unexpected Ably clientId'
+        expect(logSpy).toHaveBeenCalledWith(
+            'Cannot subscribe to chat channels: missing or unexpected Ably clientId',
+            'error'
         );
         expect(realtime.channels.get).not.toHaveBeenCalled();
-        consoleError.mockRestore();
     });
 
     test('treats ttl as milliseconds and renews through authCallback with a fresh token', async () => {
-        const consoleLog = jest.spyOn(console, 'log').mockImplementation(() => undefined);
+        const logSpy = spyOnLog();
         const { client } = renderChat('renewal', () =>
             fromPromise(Promise.resolve(tokenResponse('aiera-ably-client-42')))
         );
         const realtime = await waitForRealtime();
         await waitFor(() => expect(screen.getByTestId('header')).toBeInTheDocument());
         expect(client.executeMutation).toHaveBeenCalledTimes(1);
-        expect(consoleLog).toHaveBeenCalledWith(expect.stringContaining('expires in 3540s'));
+        expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('expires in 3540s'));
 
         // Ably calls authCallback again when the token is about to expire
         const renewed = await act(() => realtime.requestToken());
@@ -258,7 +266,6 @@ describe('chat channel subscriptions', () => {
         expect(client.executeMutation).toHaveBeenCalledTimes(2);
         expect(renewed.ttl).toBe(TTL);
         expect(renewed.clientId).toBe('aiera-ably-client-42');
-        consoleLog.mockRestore();
     });
 });
 
